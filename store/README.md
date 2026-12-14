@@ -16,7 +16,7 @@ Uygulama Capacitor ile yerel uygulamaya sarıldı: aynı React kodu hem Android 
 1. **Uygulama kimliği** (`app/capacitor.config.ts` → `appId`, şu an `com.cubeacademy.app`). Mağazaya ilk yüklemeden sonra **asla değişmez**. Kendi alan adın varsa onu ters yaz (ör. `com.alanadin.cubeacademy`).
 2. **Uygulama adı.** "Cube Academy" başka bir uygulamada kullanılıyor olabilir; iki mağazada da aratıp kontrol et.
 3. **Marka uyarısı.** "Rubik" ve "Rubik's Cube" tescilli markadır. Uygulama adında, alt başlıkta, anahtar kelimelerde ve görsellerde kullanma; mağazalar bu yüzden reddedebilir. Uygulama içi metinlerden kaldırıldı; "3×3 küp / zekâ küpü" kullanılıyor.
-4. **Gizlilik politikası adresi.** İki mağaza da herkese açık bir bağlantı ister. `gizlilik.html` hazır; Claude'daki gizlilik sayfasını herkese açık paylaşabilir ya da kendi sitende yayımlayabilirsin. İletişim e-postasını sayfaya kendin ekle.
+4. **Gizlilik politikası adresi.** İki mağaza da herkese açık bir bağlantı ister. `gizlilik.html` GitHub Pages'te yayımlanıyor: https://ensar0-beep.github.io/cube/gizlilik.html. Mağaza formlarına bu adresi yaz. İletişim e-postasını sayfaya kendin ekle.
 
 ## Android: adım adım
 

@@ -2,6 +2,11 @@
 
 3×3 küpü hiç bilmeyen birini ilk bağımsız çözüme, sonra 15–30 saniyelik çözümlere götüren Türkçe, mobil öncelikli bir öğretmen uygulaması.
 
+## Bağlantılar
+
+- Web uygulaması: https://ensar0-beep.github.io/cube/
+- Gizlilik politikası: https://ensar0-beep.github.io/cube/gizlilik.html
+
 ## Klasörler
 
 | Klasör | İçerik |
