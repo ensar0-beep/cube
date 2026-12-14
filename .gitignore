@@ -1,0 +1,9 @@
+node_modules/
+app/dist/
+*.tsbuildinfo
+.DS_Store
+# imzalama anahtarları asla depoya girmez
+*.jks
+*.keystore
+*.p12
+*.mobileprovision

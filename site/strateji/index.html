@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cube Academy ürün planı</title>
+<meta name="claude:search" content="Cube Academy için ürün planı: ürün vizyonu, öğrenme metodolojisi, 21 modüllük müfredat hiyerarşisi, kullanıcı yolculuğu, üç tasarım yönünün karşılaştırması, MVP kapsamı, yol haritası ve teknik mimari. Sıfırdan Rubik küpü çözmeyi ve speedcubing'i öğreten kişiselleştirilmiş eğitim uygulamasının tasarım dokümanı.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1115);--pn:light-dark(#f3f4f7,#181b21);--ln:light-dark(#e3e5ea,#2a2e37);--ink:light-dark(#14161b,#eef0f4);--mu:light-dark(#596070,#a3aab7);--ac:light-dark(#2448e0,#8aa2ff);--ac2:light-dark(#e8edff,#1d2540);--ok:light-dark(#0b7a4b,#5fd39b);--w:#f4f4f1;--y:#ffd23f;--g:#12a454;--b:#1d5fd1;--r:#d62839;--o:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ac)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.w{max-width:1180px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,52px)/1.05 'Inter Tight',sans-serif;margin:0 0 14px;letter-spacing:-.015em;max-width:22ch}
+h2{font:700 clamp(26px,2.8vw,34px)/1.1 'Inter Tight',sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+h3{font:600 19px/1.3 'Inter Tight',sans-serif;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:19px;color:var(--mu);max-width:64ch}
+.top{background:#14161b;color:#fff}
+.top .lead{color:#c3c8d2}
+.top a{color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.cta a{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:600;background:#fff;color:#14161b}
+.cta a.s{background:transparent;border:1px solid #4a505c;color:#fff}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr);gap:32px;align-items:center}
+.hero-cube{width:100%;max-width:380px;justify-self:center}
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:34px}
+.road div{padding:14px 12px 12px;border-top:6px solid;font-size:14px;color:#c3c8d2}
+.road b{display:block;color:#fff;font:600 16px 'Inter Tight'}
+.road i{font-style:normal;display:block;color:#fff;font:700 22px 'Inter Tight';margin-top:6px}
+.road small{display:block;margin-top:2px}
+.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);overflow-x:auto;white-space:nowrap;padding:10px max(5vw,16px)}
+.toc a{display:inline-block;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--mu);font-size:14px}
+.toc a:hover{background:var(--pn);color:var(--ink)}
+section{border-bottom:1px solid var(--ln)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--pn);border-radius:16px;padding:18px}
+.card h3{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:4px}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.kv div{border:1px solid var(--ln);border-radius:14px;padding:14px}
+.kv b{display:block;font:700 28px 'Inter Tight';color:var(--ac)}
+.kv span{font-size:14px;color:var(--mu)}
+.loop{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:16px 0 22px;counter-reset:s}
+.loop div{background:var(--pn);border-radius:12px;padding:12px 10px;font-size:13.5px;position:relative}
+.loop div b{display:block;font:600 15px 'Inter Tight';margin-bottom:4px}
+.loop div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:var(--bg);font-weight:700;font-size:13px;margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-size:13px;color:var(--mu);font-weight:600}
+td b{font-family:'Inter Tight'}
+.phase{margin-top:28px}
+.phase>h3{display:flex;gap:10px;align-items:center;font-size:21px}
+.phase>h3 span{width:14px;height:14px;border-radius:4px;display:inline-block}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.mod{border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.mod h4{margin:0 0 6px;font:600 16px 'Inter Tight'}
+.mod h4 em{font-style:normal;color:var(--mu);font-weight:500;font-size:13px;display:block}
+.mod ol{margin:0 0 8px;padding-left:20px;font-size:14px}
+.mod .ex{font-size:13px;color:var(--ok);border-top:1px solid var(--ln);padding-top:8px}
+.journey{display:grid;gap:10px}
+.journey>div{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--ln)}
+.journey b{font:600 16px 'Inter Tight'}
+.journey small{display:block;color:var(--mu)}
+.mood{font-size:14px;color:var(--mu)}
+.cmp td:first-child{font-weight:600;white-space:nowrap}
+.rec{border:2px solid var(--ac);border-radius:16px;padding:18px;margin-top:18px}
+.tl{display:grid;gap:8px}
+.tl>div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:start;padding:14px;border-radius:14px;background:var(--pn)}
+.tl b{font:600 16px 'Inter Tight'}
+.tl .bar{height:8px;border-radius:4px;background:var(--ac);margin-top:8px}
+pre{background:var(--pn);border-radius:12px;padding:14px;font:500 13.5px/1.55 'JetBrains Mono',monospace;overflow-x:auto;margin:0 0 12px}
+code{font:500 14px 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--mu)}
+@media(max-width:860px){.hg{grid-template-columns:1fr}.hero-cube{max-width:220px}.g2,.g3{grid-template-columns:1fr}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.loop{grid-template-columns:repeat(4,minmax(0,1fr))}.road{grid-template-columns:1fr 1fr}.journey>div{grid-template-columns:1fr;gap:4px}.tl>div{grid-template-columns:1fr}}
+@media(max-width:600px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div class="top band"><div class="w"><div class="hg"><div>
+ <p style="color:#9aa2b1;margin:0 0 8px">Cube Academy · ilk teslimat · Aralık 2026</p>
+ <h1>Çözücü değil, öğretmen: sıfırdan bağımsız ve hızlı çözüme</h1>
+ <p class="lead">Cube Academy, hiç küp çözememiş birini her gün 20 dakikalık oturumlarla önce yardımsız ilk çözüme, sonra 15–30 saniye bandına taşıyan bir eğitim sistemi. Bir konu ölçülerek öğrenilmeden sonrakine geçilmez.</p>
+ <p class="lead" style="color:#fff"><b>Senden beklenen tek karar:</b> aşağıdaki üç tasarım yönünden birini seçmen. Seçimden sonra MVP geliştirmesine başlıyorum.</p>
+ <div class="cta"><a href="https://claude.ai/artifact/GJw4CgTbemW9LLYXRRev1s">Üç tasarım prototipini aç</a><a class="s" href="https://claude.ai/artifact/4iJNacrpwaJLWWbXXW2RUA">İlk dersi dene: Ders 1.1</a></div>
+ </div><svg viewBox="40 -20 320 400" class="hero-cube" role="img" aria-label="Çözülmüş Rubik küpü çizimi"><polygon points="200.0,20.0 252.0,50.0 200.0,80.0 148.0,50.0" fill="#f4f4f1" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="148.0,50.0 200.0,80.0 148.0,110.0 96.1,80.0" fill="#f4f4f1" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="96.1,80.0 148.0,110.0 96.1,140.0 44.1,110.0" fill="#f4f4f1" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="252.0,50.0 303.9,80.0 252.0,110.0 200.0,80.0" fill="#f4f4f1" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="200.0,80.0 252.0,110.0 200.0,140.0 148.0,110.0" fill="#f4f4f1" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="148.0,110.0 200.0,140.0 148.0,170.0 96.1,140.0" fill="#f4f4f1" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="303.9,80.0 355.9,110.0 303.9,140.0 252.0,110.0" fill="#f4f4f1" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="252.0,110.0 303.9,140.0 252.0,170.0 200.0,140.0" fill="#f4f4f1" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="200.0,140.0 252.0,170.0 200.0,200.0 148.0,170.0" fill="#f4f4f1" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="44.1,110.0 96.1,140.0 96.1,200.0 44.1,170.0" fill="#12a454" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="200.0,200.0 252.0,170.0 252.0,230.0 200.0,260.0" fill="#d62839" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="96.1,140.0 148.0,170.0 148.0,230.0 96.1,200.0" fill="#12a454" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="252.0,170.0 303.9,140.0 303.9,200.0 252.0,230.0" fill="#d62839" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="148.0,170.0 200.0,200.0 200.0,260.0 148.0,230.0" fill="#12a454" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="303.9,140.0 355.9,110.0 355.9,170.0 303.9,200.0" fill="#d62839" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="44.1,170.0 96.1,200.0 96.1,260.0 44.1,230.0" fill="#12a454" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="200.0,260.0 252.0,230.0 252.0,290.0 200.0,320.0" fill="#d62839" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="96.1,200.0 148.0,230.0 148.0,290.0 96.1,260.0" fill="#12a454" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="252.0,230.0 303.9,200.0 303.9,260.0 252.0,290.0" fill="#d62839" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="148.0,230.0 200.0,260.0 200.0,320.0 148.0,290.0" fill="#12a454" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="303.9,200.0 355.9,170.0 355.9,230.0 303.9,260.0" fill="#d62839" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="44.1,230.0 96.1,260.0 96.1,320.0 44.1,290.0" fill="#12a454" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="200.0,320.0 252.0,290.0 252.0,350.0 200.0,380.0" fill="#d62839" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="96.1,260.0 148.0,290.0 148.0,350.0 96.1,320.0" fill="#12a454" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="252.0,290.0 303.9,260.0 303.9,320.0 252.0,350.0" fill="#d62839" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="148.0,290.0 200.0,320.0 200.0,380.0 148.0,350.0" fill="#12a454" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><polygon points="303.9,260.0 355.9,230.0 355.9,290.0 303.9,320.0" fill="#d62839" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/></svg></div>
+ <div class="road" aria-label="Tahmini yolculuk, günde 20 dakika ile">
+  <div style="border-color:var(--w)"><b>Temeller</b>Anatomi, notasyon<i>1. hafta</i><small>Modül 1–4</small></div>
+  <div style="border-color:var(--y)"><b>İlk çözüm</b>Başlangıç yöntemi<i>3–5. hafta</i><small>Modül 5–10</small></div>
+  <div style="border-color:var(--g)"><b>Akıcılık</b>Sub-60, F2L, 2-look<i>2–4. ay</i><small>Modül 11–14</small></div>
+  <div style="border-color:var(--b)"><b>CFOP</b>Full PLL/OLL, finger tricks<i>5–9. ay</i><small>Modül 15–17</small></div>
+  <div style="border-color:var(--r)"><b>Hız</b>Lookahead, cross planı<i>9+ ay</i><small>Modül 18–21 · sub-30</small></div>
+ </div>
+ <p style="font-size:13px;color:#9aa2b1;margin-top:10px">Süreler, düzenli günlük pratik yapan yetişkin başlangıç öğrencileri için yaklaşık değerlerdir ve kişiden kişiye değişir. 30 saniye altı bu tempoyla gerçekçi bir hedef. 15–20 saniye ise genellikle bir yılı aşan, daha yoğun pratik ister.</p>
+</div></div>
+
+<nav class="toc" aria-label="Bölümler"><a href="#vizyon">Vizyon</a><a href="#metod">Metodoloji</a><a href="#mufredat">Müfredat</a><a href="#yolculuk">Kullanıcı yolculuğu</a><a href="#tasarim">Tasarım yönleri</a><a href="#ders">İlk ders</a><a href="#mvp">MVP ve yol haritası</a><a href="#teknik">Teknik mimari</a></nav>
+
+<!-- 1 -->
+<section class="band" id="vizyon"><div class="w">
+ <h2>1 · Ürün vizyonu: ölçülen ustalık, ezber değil</h2>
+ <p class="lead">Mevcut kaynaklar iki uçta: çözüm adımlarını gösteren videolar ya da hazır çözüm veren çözücüler. İkisi de “neden” sorusunu ve kalıcı beceriyi öğrencinin kendisine bırakır. Cube Academy aradaki boşluğu dolduruyor: öğrencinin her hamlesini okuyan, nerede takıldığını bilen ve yalnızca gerektiği kadar yardım eden bir özel ders öğretmeni.</p>
+ <div class="kv">
+  <div><b>Kuzey yıldızı</b><span>Haftalık <i>yardımsız</i> tam çözüm sayısı. Hedefe yaklaştıkça Ao12’ye geçer.</span></div>
+  <div><b>≤ 5 hafta</b><span>Sıfırdan ilk ipuçsuz çözüme hedef süre (20 dk/gün).</span></div>
+  <div><b>%90</b><span>Modül sınavı geçme eşiği. Altında kalan, tekrar planına döner.</span></div>
+  <div><b>0</b><span>Uydurulmuş metrik. Fiziksel küpte ölçülemeyen şey gösterilmez.</span></div>
+ </div>
+ <div class="g3">
+  <div class="card"><h3>Ürün ilkeleri</h3><ul><li><b>Önce problem, sonra algoritma.</b> Her dizi, küpte neyi değiştirdiği gösterilerek tanıtılır.</li><li><b>Ustalık kapısı.</b> Sonraki ders, ölçüt karşılanınca açılır; takvimle açılmaz.</li><li><b>Sonucu değerlendir, yolu değil.</b> Hedef durumu sağlayan her geçerli çözüm doğrudur.</li><li><b>En az yardım.</b> İpucu kademelidir; cevap en son verilir.</li></ul></div>
+  <div class="card"><h3>Kimin için?</h3><p>Birincil kişi: hiç çözememiş, notasyon bilmeyen, günde ~20 dakikası olan yetişkin. İkincil kişi: başlangıç yöntemiyle çözen ama 1 dakikanın altına inemeyen öğrenci. Bu kişi tanılama sınavıyla doğru modülden başlar.</p></div>
+  <div class="card"><h3>Kapsam dışı (bilerek)</h3><ul><li>Kısa yoldan çözüm veren çözücü modu. Yalnızca öğretmen kullanır, öğrenciye gösterilmez.</li><li>Rozet, seri baskısı, liderlik tablosu. Motivasyonu ilerlemenin kendisi sağlar.</li><li>3×3 dışındaki küpler ve blindfolded (ilk iki fazda).</li></ul></div>
+ </div>
+ <h3>Stratejik farklılaşma</h3>
+ <p>Rakip konumlar: video/blog rehberleri (iyi anlatım, geri bildirim yok), kronometre uygulamaları (iyi ölçüm, öğretim yok), akıllı küp uygulamaları (veri var, pedagoji zayıf). Cube Academy bunları tek bir öğrenci modeli etrafında birleştirir. Ders, antrenman ve kronometre aynı beceri haritasını günceller. Yarın ne çalışılacağına bu harita karar verir.</p>
+</div></section>
+
+<!-- 2 -->
+<section class="band" id="metod"><div class="w">
+ <h2>2 · Öğrenme metodolojisi</h2>
+ <p class="lead">Her ders aynı sekiz adımlık döngüyü izler. Döngü, yardımın kademeli geri çekildiği bir “öğretmenle yap, sonra sen yap” yapısıdır (worked example → faded guidance → independent practice).</p>
+ <div class="loop">
+  <div><b>Anlat</b>Problem ve fikir, 1–2 paragraf.</div>
+  <div><b>Göster</b>3D küpte yavaş, oklu, vurgulu.</div>
+  <div><b>Birlikte yap</b>Öğrenci yapar, öğretmen izler.</div>
+  <div><b>Farklı örnek</b>Aynı beceri, yeni durum.</div>
+  <div><b>İpucu azalır</b>Her turda bir ipucu eksilir.</div>
+  <div><b>Yardımsız</b>İpucu yok, süre tutulur.</div>
+  <div><b>Ölçüm</b>Doğruluk, süre, ipucu, hata türü.</div>
+  <div><b>Tekrar planı</b>Zayıf noktaya özel, aralıklı.</div>
+ </div>
+ <h3>İlkeler nasıl mekanizmaya dönüşüyor?</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>İlke</th><th>Uygulamadaki karşılığı</th><th>Ölçülen sinyal</th></tr></thead>
+  <tbody>
+   <tr><td><b>Active recall</b></td><td>Her oturum, önceki konudan “göstermeden yap” sorusuyla başlar. Algoritma kartları önce durumu gösterir; öğrenci hareketleri küpte kendisi üretir, seçmeli şık yoktur.</td><td>İlk denemede doğru mu, başlama gecikmesi</td></tr>
+   <tr><td><b>Spaced repetition</b></td><td>SM-2 türevi zamanlayıcı. Not, öğrencinin beyanından değil performanstan otomatik hesaplanır: ipucu sayısı, süre/hedef oranı, hata.</td><td>Kalite 0–5, aralık, kolaylık katsayısı</td></tr>
+   <tr><td><b>Deliberate practice</b></td><td>Analiz en yavaş aşamayı ve en sık hatayı bulur. Günlük planın %30’u bu dar alana ayrılır (ör. “beyaz yukarı bakan köşe, 4 dk”).</td><td>Aşama süreleri, hata sınıfları</td></tr>
+   <tr><td><b>Mastery-based learning</b></td><td>Her dersin ve modülün yazılı bir ustalık ölçütü var (aşağıdaki tablo). Ölçüt karşılanmadan kilit açılmaz; kalınırsa hedefli tekrar üretilir.</td><td>Ardışık ipuçsuz başarı, doğruluk, süre</td></tr>
+   <tr><td><b>Adaptive learning</b></td><td>Beceri haritasındaki her düğüm için bir bilme olasılığı tutulur (Bayesian Knowledge Tracing yaklaşımı). Ders zorluğu, ipucu hızı ve egzersiz seçimi buna göre değişir.</td><td>p(biliyor), güven aralığı</td></tr>
+   <tr><td><b>Progressive disclosure</b></td><td>Arayüz öğrencinin seviyesiyle açılır. Kronometre ilk bağımsız çözümden, TPS ve aşama analizi hızlanma modülünden sonra görünür.</td><td>Modül ilerlemesi</td></tr>
+   <tr><td><b>Pattern recognition</b></td><td>Tanıma, uygulamadan ayrı çalıştırılır: “durumu gör, adını söyle” egzersizleri, 2D ve 3D görünüm, yanıltıcı benzer vakalar.</td><td>Tanıma süresi (ms), karıştırılan vaka çiftleri</td></tr>
+   <tr><td><b>Muscle memory</b></td><td>Önerilen parmak hareketleriyle sabit diziler, kronometreli tekrar setleri, fiziksel küp modu. Otomatikleşme, süre varyansının düşmesiyle anlaşılır.</td><td>Uygulama süresi ve varyansı, TPS</td></tr>
+  </tbody>
+ </table></div>
+ <div class="g2" style="margin-top:22px">
+  <div class="card"><h3>Kademeli ipucu merdiveni</h3><ol><li><b>Odak:</b> hangi parçaya bakmalı (parça vurgulanır, gerisi soluklaşır).</li><li><b>Hedef:</b> parçanın gideceği konum gösterilir.</li><li><b>Yön:</b> sıradaki katman ve yönü okla gösterilir, adı söylenmez.</li><li><b>Hareket:</b> yalnızca sıradaki tek hareket söylenir, tüm çözüm değil.</li></ol><p class="note">Sıradaki hareket, öğrencinin <i>şu anki</i> durumundan en kısa yol aranarak bulunur. Öğrenci başka bir yola saparsa ipucu o yoldan devam eder. Prototipte çalışıyor.</p></div>
+  <div class="card"><h3>Hata sınıflandırması</h3><ul><li><b>Notasyon:</b> ters yön (R yerine R'), yanlış yüz (R/L karışması).</li><li><b>Parça:</b> kenar ile köşeyi ya da renk çiftini karıştırma.</li><li><b>Yönelim:</b> parça yerinde ama ters.</li><li><b>Tanıma:</b> doğru algoritma, yanlış vaka.</li><li><b>Uygulama:</b> algoritma ortasında kopma (genelde aynı hamlede).</li><li><b>Akıcılık:</b> uzun duraksama (lookahead eksikliği).</li></ul><p class="note">Hedefe uzaklaştıran hamle hata sayılmaz, yalnızca bilgi verilir. Hata, ancak sınıflandırılabildiğinde tekrar planına girer.</p></div>
+ </div>
+ <h3>Ustalık ölçütleri</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Beceri türü</th><th>Geçme ölçütü</th><th>Örnek</th></tr></thead>
+  <tbody>
+   <tr><td>Kavram / tanıma</td><td>Yardımsız doğruluk ≥ %90, ortanca yanıt ≤ hedef süre</td><td>Parça bulma ≤ 6 sn, notasyon okuma ≤ 2 sn</td></tr>
+   <tr><td>Sezgisel adım</td><td>3 farklı rastgele durumda ardışık ipuçsuz başarı, hamle ≤ en kısa + 4</td><td>Beyaz artı, köşe yerleştirme</td></tr>
+   <tr><td>Algoritma</td><td>5 ardışık temiz uygulama, süre hedefin altında, 24 saat sonra tekrar başarılı</td><td>Sarı artı ≤ 3 sn</td></tr>
+   <tr><td>Modül sınavı</td><td>Rastgele karıştırmalardan, ipucu kapalı, ≥ %90 başarı</td><td>İlk bağımsız çözüm: 3 karıştırmanın 3’ü</td></tr>
+  </tbody>
+ </table></div>
+ <h3>20 dakikalık oturum şablonu</h3>
+ <p>Isınma ve aktif hatırlama (3 dk) → yeni ders ya da odaklı pratik (8 dk) → vadesi gelen aralıklı tekrarlar (5 dk) → yardımsız uygulama ya da kronometreli çözüm (4 dk). Oranlar öğrencinin durumuna göre kayar: yeni ders yoksa pratik süresi uzar, tekrar birikirse yeni konu ertelenir.</p>
+</div></section>
+
+<!-- 3 -->
+<section class="band" id="mufredat"><div class="w">
+ <h2>3 · Müfredat: 5 faz, 21 modül</h2>
+ <p class="lead">Hiyerarşi: <b>Faz → Modül → Ders → Egzersiz</b>. Her modül bir yeterlilik sınavıyla kapanır. Her ders kendi ustalık ölçütüyle biter. Sıralama, bir sonraki becerinin bir öncekine dayandığı bağımlılık grafiğinden çıkar.</p>
+ <div id="curr"></div>
+</div></section>
+
+<!-- 4 -->
+<section class="band" id="yolculuk"><div class="w">
+ <h2>4 · Kullanıcı yolculuğu</h2>
+ <p class="lead">Yolculuk duygusal olarak düz değil. Sıkışma noktaları önceden bilindiği için her birine bir müdahale tasarlandı.</p>
+ <div class="journey">
+  <div><div><b>İlk açılış</b><small>5 dk</small></div><div>Hedef ve günlük süre sorulur. Fiziksel küp var mı? Kısa tanılama: “bir yüzü yapabiliyor musun, notasyonu tanıyor musun?” Hiç bilmeyen Modül 1’den başlar. İlk dakikada 3D küp ellerinde olur.</div><div class="mood">Merak, biraz çekingenlik. <b>Müdahale:</b> ilk başarı 60 saniye içinde (bir parçayı bul).</div></div>
+  <div><div><b>1. hafta</b><small>Temeller</small></div><div>Anatomi, renk ilişkileri, notasyon. Notasyon, okunan harfin küpte yapılmasıyla öğretilir. Ters yön (') en sık hata olduğu için ayrı egzersizi var.</div><div class="mood">Kolay ilerleme. <b>Risk:</b> “bunu zaten biliyorum” sıkıntısı. <b>Müdahale:</b> hızlı geçiş sınavı.</div></div>
+  <div><div><b>2–3. hafta</b><small>İlk iki katman</small></div><div>Beyaz artı sezgisel öğretilir, algoritmasız. Köşeler tek tetikleyiciyle, ikinci katman sağ/sol simetrisiyle gelir. Her adım, karıştırılmış küplerde ayrı ayrı çalıştırılır.</div><div class="mood">İlk zorluk: artıda parçalar birbirini bozar. <b>Müdahale:</b> 2. ipucu (hedef) ve “neden bozuldu” geri bildirimi.</div></div>
+  <div><div><b>4–5. hafta</b><small>Son katman, ilk çözüm</small></div><div>Sarı artı, köşe yerleştirme ve çevirme. Ardından ara sınav: üç rastgele karıştırmayı ipucu olmadan çözmek. Kronometre bu noktada açılır.</div><div class="mood">En yüksek bırakma riski: son katmanda “her şey bozuldu” anı. <b>Müdahale:</b> köşe çevirmede alt katmanın geçici bozulacağı önceden gösterilir.</div></div>
+  <div><div><b>2–4. ay</b><small>Akıcılık</small></div><div>Başlangıç yönteminde hızlanma (tetikleyici akıcılığı, durmadan geçiş), sezgisel F2L, 2-look OLL/PLL. Sub-60 ve sub-45 kilometre taşları.</div><div class="mood">Plato: süre düşmüyor. <b>Müdahale:</b> aşama analizi darboğazı gösterir; plan o aşamaya kayar.</div></div>
+  <div><div><b>5–12. ay</b><small>Speedcubing</small></div><div>Full PLL, Full OLL (öncelik sıklığa göre), finger tricks, lookahead, cross planlama, hamle verimliliği. Fiziksel küp asıl araç olur.</div><div class="mood">Uzun ezber. <b>Müdahale:</b> vaka grupları, tanıma ve uygulama ayrı, aralıklı tekrar. Hedef: sub-30, ardından 15–25.</div></div>
+ </div>
+</div></section>
+
+<!-- 5 -->
+<section class="band" id="tasarim"><div class="w">
+ <h2>5 · Üç tasarım yönü</h2>
+ <p class="lead">Üç prototip de aynı küp motorunu, aynı ipucu sistemini ve aynı ders mantığını kullanıyor. Farklı olan, öğrenciyle kurulan ilişkinin tonu ve bilgi yoğunluğu. Hepsi çalışıyor: küp sürüklenebiliyor, klavyeyle oynanabiliyor, ders ipucu veriyor, kronometre süre tutuyor.</p>
+ <div class="cta"><a href="https://claude.ai/artifact/GJw4CgTbemW9LLYXRRev1s#a" style="background:var(--ac);color:var(--bg)">A · Atölye</a><a href="https://claude.ai/artifact/GJw4CgTbemW9LLYXRRev1s#b" style="background:#14161b;color:#fff">B · Pist</a><a href="https://claude.ai/artifact/GJw4CgTbemW9LLYXRRev1s#c" style="background:#2340c9;color:#fff">C · Patika</a></div>
+ <div class="scroll" style="margin-top:18px"><table class="cmp stack">
+  <thead><tr><th>Ölçüt</th><th>A · Atölye</th><th>B · Pist</th><th>C · Patika</th></tr></thead>
+  <tbody>
+   <tr><td>Karakter</td><td>Açık, sakin, büyük küp sahnesi, yan koç paneli</td><td>Koyu, veri yoğun, kronometre merkezli</td><td>Mobil öncelikli, sıcak, görsel patika</td></tr>
+   <tr><td>En güçlü olduğu yer</td><td>Ders anlatımı, kavram kartları, odaklanma</td><td>Kronometre, analiz, antrenman seçimi</td><td>Günlük alışkanlık, tek elle kullanım, kısa oturumlar</td></tr>
+   <tr><td>Zayıf olduğu yer</td><td>Yoğun analizde ferahlığı kaybedebilir</td><td>Yeni başlayan için ilk hafta ürkütücü</td><td>3D küp ve ipucu paneli küçük ekranda sıkışık</td></tr>
+   <tr><td>Hangi aşamada parlar?</td><td>0 → ilk çözüm</td><td>Sub-60 → sub-20</td><td>Tüm aşamalarda, telefonda</td></tr>
+   <tr><td>Navigasyon</td><td>Sol ray, 7 bölüm</td><td>Üst sekme, 7 bölüm</td><td>Alt sekme, 5 bölüm (dersler yolun, kronometre antrenmanın içinde)</td></tr>
+  </tbody>
+ </table></div>
+ <div class="rec"><h3 style="margin-top:0">Önerim: A temel dil, B’nin ölçüm ekranları, C’nin mobil düzeni</h3><p>Öncelikli hedefin “hiç yardım almadan çözebilmek”. İlk 5 haftanın neredeyse tamamı ders ekranında geçecek, bu yüzden en iyi öğreten yön A. Kronometre ve analiz açıldığında B’nin yoğun ama okunur düzeni A’nın renkleriyle uyarlanabilir. Telefonda C’nin alt sekme ve tek sütun yapısı kullanılır. Yine de karar senin: tek bir yönü olduğu gibi seçebilir ya da bu birleşimi onaylayabilirsin.</p></div>
+</div></section>
+
+<!-- 6 -->
+<section class="band" id="ders"><div class="w">
+ <h2>6 · İlk dersin örnek deneyimi</h2>
+ <p class="lead">Ders 1.1 “Küpün parçaları”, sekiz aşamanın tamamıyla çalışan bir örnek. Algoritma ya da notasyon gerektirmez. Sonraki her ders bu becerinin üstüne kurulur.</p>
+ <div class="g2">
+  <div class="card"><h3>Akış</h3><ol><li><b>Anlat:</b> 26 parça, üç tür; merkezler yer değiştirmez.</li><li><b>Göster:</b> türleri vurgula; bir dizi oynatıp parçaların türünü koruduğunu izle.</li><li><b>Birlikte yap:</b> 8 köşeye dokun (arka köşeler için küpü çevirmek gerekir). Üç kademeli ipucu var.</li><li><b>Farklı örnek:</b> karışık küpte beyaz-kırmızı kenarı bul.</li><li><b>İpucu azalır:</b> 4 tur; ipucu hakkı 3 → 2 → 1 → 0.</li><li><b>Yardımsız:</b> 6 zamanlı parça bulma + 2 aktif hatırlama sorusu.</li><li><b>Ölçüm:</b> doğruluk, ortanca süre, tür bazlı süre, ipucu sayısı.</li><li><b>Tekrar planı:</b> karıştırılan türe ve en yavaş türe göre 1-3-7 gün planı. Ölçüt karşılanmadıysa ders 1.2 kilitli kalır.</li></ol></div>
+  <div class="card"><h3>Neden bu ders ilk?</h3><p>Başlangıç yöntemini bırakan öğrencilerin çoğu, bir parçayı “renkli kareler” olarak görmeye devam eder. “Beyaz-kırmızı kenarı yerleştir” cümlesi ancak parça kavramı oturduktan sonra anlam kazanır. Parça bulma, ilerideki F2L ve lookahead becerilerinin de temeli.</p><p><a href="https://claude.ai/artifact/4iJNacrpwaJLWWbXXW2RUA">Dersi aç ve baştan sona dene →</a></p></div>
+ </div>
+</div></section>
+
+<!-- 7 -->
+<section class="band" id="mvp"><div class="w">
+ <h2>7 · MVP kapsamı ve geliştirme yol haritası</h2>
+ <p class="lead">MVP’nin tek başarı ölçütü: sıfırdan gelen bir öğrencinin uygulama içinde, ipucu almadan ilk tam çözümünü yapması. Hız modülleri sonraki fazda.</p>
+ <div class="g2">
+  <div class="card"><h3>MVP’de var</h3><ul><li>Küp motoru + 3D görünüm (fare, dokunmatik, klavye, hız, ok, vurgu, geri al/yeniden oynat)</li><li>Modül 1–10: temellerden ilk bağımsız çözüme, tüm dersler ve sınavlar</li><li>Kademeli ipucu, alternatif yol tanıma, hata sınıflandırması</li><li>Öğrenci modeli + aralıklı tekrar + günlük 20 dk plan üretici</li><li>Antrenman: notasyon, parça bulma, beyaz artı, algoritma ezber/uygulama, yardımsız çözüm, fiziksel küp modu</li><li>Algoritma kütüphanesi (başlangıç seti, durum sınıfları)</li><li>Kronometre (WCA incelemesi, Ao5/Ao12/Ao100), sanal/fiziksel ayrımı</li><li>Temel analiz paneli, yerel kalıcı kayıt, JSON dışa/içe aktarma, PWA (çevrimdışı)</li></ul></div>
+  <div class="card"><h3>MVP’de yok</h3><ul><li>Modül 11–21 (F2L, OLL/PLL, finger tricks, lookahead…): Faz 2</li><li>Hesap, bulut eşitleme, çoklu cihaz: Faz 2 (isteğe bağlı)</li><li>Kamera ile fiziksel küp tarama: Faz 3</li><li>Akıllı küp (Bluetooth) entegrasyonu: Faz 3</li><li>Video, sesli anlatım, topluluk özellikleri</li></ul><p class="note">Bunlar için arayüzler (girdi kaynağı, depolama sağlayıcısı) MVP’de tanımlanır, böylece sonradan eklemek mimariyi değiştirmez.</p></div>
+ </div>
+ <h3>Yol haritası</h3>
+ <div class="tl">
+  <div><div><b>Faz 0</b><br><span class="note">bu teslimat</span></div><div>Vizyon, metodoloji, müfredat, yolculuk, 3 prototip, ilk ders, test edilmiş küp motoru. <b>Bekleyen: tasarım seçimi.</b></div></div>
+  <div><div><b>Sprint 1–2</b><br><span class="note">2 hafta</span></div><div>Proje iskeleti (React + TS + Vite), motorun TS’e taşınması, özellik tabanlı testler, 3D görünüm (Three.js), tasarım sistemi, kalıcı depolama.<div class="bar" style="width:25%"></div></div></div>
+  <div><div><b>Sprint 3–4</b><br><span class="note">2 hafta</span></div><div>Ders oynatıcı (8 aşama), ipucu motoru, öğrenci modeli, Modül 1–4 içeriği, günlük plan.<div class="bar" style="width:50%"></div></div></div>
+  <div><div><b>Sprint 5–6</b><br><span class="note">2 hafta</span></div><div>Modül 5–10 içeriği ve sınavları, antrenman modları, algoritma kütüphanesi.<div class="bar" style="width:75%"></div></div></div>
+  <div><div><b>Sprint 7</b><br><span class="note">1 hafta</span></div><div>Kronometre, analiz paneli, erişilebilirlik ve mobil cilası, gerçek bir sıfır öğrenciyle kullanılabilirlik testi.<div class="bar" style="width:100%"></div></div></div>
+  <div><div><b>Faz 2</b><br><span class="note">MVP + 2–3 ay</span></div><div>Modül 11–21, vaka tanıma motoru, finger trick kütüphanesi, gelişmiş SRS, isteğe bağlı bulut eşitleme.</div></div>
+  <div><div><b>Faz 3</b></div><div>Kamera ile durum tarama (renk sınıflandırma, cihazda), akıllı küp girdi sağlayıcısı (gerçek hamle ve TPS ölçümü), hamle düzeyinde lookahead analizi.</div></div>
+ </div>
+ <p class="note" style="margin-top:10px">Süreler tek geliştiricili tahmindir. İçerik üretimi (ders metni ve egzersiz tanımları) toplam işin yaklaşık üçte biri.</p>
+</div></section>
+
+<!-- 8 -->
+<section class="band" id="teknik"><div class="w">
+ <h2>8 · Teknik mimari</h2>
+ <p class="lead">Küp motoru görsel katmandan tamamen bağımsız. Prototiplerdeki motor şimdiden 18 otomatik testten geçiyor: hareket doğruluğu, ters hareketler, algoritma periyotları (Sune 6, T-perm 2, R U 105), superflip, 500 karıştırma + ters çevirme, ipucu çözücüsünün tüm görev varyantlarında hedefe ulaşması.</p>
+ <div class="g2">
+<pre>packages/
+  engine/      saf TS · durum, hareket, notasyon, karıştırma
+  tutor/       öğrenci modeli, ipucu, SRS, plan üretici
+  curriculum/  modül/ders/egzersiz tanımları (JSON + şema)
+  render3d/    Three.js (react-three-fiber) küp görünümü
+  input/       Klavye · Dokunmatik · Fiziksel(manuel)
+               · AkıllıKüp* · Kamera*   (*Faz 3)
+  storage/     IndexedDB (Dexie) · dışa/içe aktarma
+apps/web/      React + TypeScript + Vite · PWA</pre>
+  <div>
+   <h3 style="margin-top:0">Temel kararlar</h3>
+   <ul>
+    <li><b>Render:</b> prototip CSS 3D ile kütüphanesiz çalışıyor. Ürün için Three.js öneriyorum: daha iyi ışık, doğru ışın izleme ile katman sürükleme, ileride kamera taramasıyla aynı sahne.</li>
+    <li><b>Girdi sağlayıcı arayüzü:</b> tüm hamleler tek bir <code>MoveEvent {move, t, source}</code> akışından gelir. Akıllı küp ve kamera, motoru değiştirmeden eklenir.</li>
+    <li><b>Yerel öncelikli:</b> harici API ya da ücretli servis yok. Tüm veri cihazda; yedekleme JSON ile.</li>
+    <li><b>İçerik veri olarak:</b> dersler kod değil şema doğrulamalı JSON. Yeni ders eklemek derleme gerektirmez.</li>
+    <li><b>Kaynak etiketi:</b> her ölçüm “sanal / fiziksel / akıllı küp” etiketi taşır. Ölçülemeyen alan boş kalır, tahminle doldurulmaz.</li>
+   </ul>
+  </div>
+ </div>
+ <h3>Test stratejisi</h3>
+ <p>Motor için birim ve özellik tabanlı testler (her hareketin dört katı kimlik, karıştırma + ters = çözülmüş, renk sayısı korunur, bilinen algoritma periyotları). Öğretmen katmanı için senaryo testleri (alternatif yol kabul edilir, ipucu her durumda hedefe götürür). Arayüz için Playwright ile uçtan uca ders akışları. Prototip kaynakları ve testler <code>cube-academy/</code> klasöründe; <code>node --test tests/</code> ile çalışır.</p>
+</div></section>
+
+<div class="band"><div class="w"><p class="note">Cube Academy · ilk teslimat. Prototiplerdeki kullanıcı verileri örnektir.</p></div></div>
+
+<script>
+{
+const C = { w: 'var(--w)', y: 'var(--y)', g: 'var(--g)', b: 'var(--b)', r: 'var(--r)' };
+const P = [
+ ['Temeller', 'w', '1. hafta', [
+  ['1', 'Küp anatomisi', 'Cube anatomy', ['Merkez, kenar, köşe', 'Parça ve çıkartma farkı', 'Parça bulma'], 'Karışık küpte 6 parçayı ≤ 6 sn, %90 doğru'],
+  ['2', 'Renklerin ilişkisi', 'Color scheme', ['Karşıt renkler (beyaz–sarı…)', 'Komşu renkler ve sıra', 'Merkezden yüz okuma'], 'Görülmeyen yüzün rengini söyleme %90'],
+  ['3', 'Yönler ve notasyon', 'Notation', ['Yüz adları: R L U D F B', 'Saat yönü ve ters (\')', 'Çift hareket (2), orta katman ve küp döndürme'], 'Okunan hareketi yapma ≤ 2 sn, ters yön hatası yok'],
+  ['4', 'Tek hareket ve diziler', 'Move sequences', ['Diziyi okuyup uygulama', 'Diziyi ters çevirme', 'Tetikleyiciler: R U R\' U\''], '6 hamlelik diziyi hatasız uygulama ve geri alma']]],
+ ['Başlangıç yöntemi', 'y', '2–5. hafta', [
+  ['5', 'Beyaz artı', 'White cross', ['Papatya yerine doğrudan artı', 'Kenarı merkezle eşleştirme', 'Ters duran kenar'], '3 rastgele küpte ipuçsuz, ≤ 12 hamle'],
+  ['6', 'Beyaz köşeler', 'First layer corners', ['Köşeyi bul ve yuvanın üstüne getir', 'Yerine indirme (R U R\')', 'Beyaz yukarı bakıyorsa'], '4 köşe ipuçsuz, artı bozulmadan'],
+  ['7', 'İkinci katman', 'Second layer', ['Kenarı seç: sarısız kenarlar', 'Sağa ve sola yerleştirme', 'Yanlış yerleşmiş kenarı çıkarma'], '4 kenar ipuçsuz, ≤ 90 sn'],
+  ['8', 'Sarı artı', 'Yellow cross', ['Nokta, L, çizgi durumları', 'F R U R\' U\' F\''], 'Durum tanıma ≤ 2 sn, uygulama ≤ 4 sn'],
+  ['9', 'Son katmanı tamamlama', 'Last layer', ['Kenarları sıralama', 'Köşeleri yerleştirme', 'Köşeleri çevirme (R\' D\' R D)'], 'Son katmanı ipuçsuz bitirme %90'],
+  ['10', 'İlk bağımsız çözüm', 'First solve', ['Tam çözüm provası', 'Kronometreyle ilk süre'], '3 karıştırmanın 3’ü, ipucu kapalı']]],
+ ['Akıcılık', 'g', '2–4. ay', [
+  ['11', 'Başlangıç yönteminde hızlanma', 'Beginner speed-up', ['Duraksamadan geçiş', 'Tetikleyici akıcılığı', 'Küp döndürmeyi azaltma'], 'Ao12 ≤ 60 sn'],
+  ['12', 'Intuitive F2L', 'Intuitive F2L', ['Köşe-kenar çifti kavramı', 'Temel ekleme', 'Çifti ayırıp birleştirme', 'Boş yuva kullanma'], 'Rastgele 4 çift ipuçsuz, Ao12 ≤ 50 sn'],
+  ['13', '2-look OLL', '2-look OLL', ['Kenar yönlendirme (3 vaka)', 'Köşe yönlendirme (7 vaka)'], '10 vaka tanıma ≤ 1,5 sn'],
+  ['14', '2-look PLL', '2-look PLL', ['Köşe değişimi (2 vaka)', 'Kenar değişimi (4 vaka)'], 'Ao12 ≤ 40 sn']]],
+ ['CFOP', 'b', '5–9. ay', [
+  ['15', 'Full PLL', 'Full PLL', ['21 vaka, sıklık sırasıyla', 'Başlık (headlights) ile tanıma', 'AUF tahmini'], '21 vaka tanıma ≤ 1 sn, uygulama ≤ 2,5 sn'],
+  ['16', 'Full OLL', 'Full OLL', ['57 vaka, şekil grupları', 'Önce en sık 20 vaka'], 'Öğrenilen vakalarda %95'],
+  ['17', 'Finger tricks', 'Finger tricks', ['U/U\' işaret parmağı', 'Bilek R hareketleri', 'Yeniden kavramasız diziler'], 'Hedef algoritmalarda TPS +%30']]],
+ ['Speedcubing', 'r', '9+ ay', [
+  ['18', 'Lookahead', 'Lookahead', ['Yavaş ve sürekli çözüm', 'Sonraki çifti izleme'], 'F2L’de duraksama oranı −%40'],
+  ['19', 'Cross planning', 'Cross planning', ['15 sn incelemede artıyı planlama', 'Alt tarafta artı'], 'Artıyı inceleme sırasında ≤ 8 hamle planlama'],
+  ['20', 'Turn efficiency', 'Turn efficiency', ['Küp döndürmeyi kaldırma', 'Kısa F2L ekleme seçenekleri'], 'Ortalama hamle sayısı ≤ 60'],
+  ['21', 'İleri seviye speedcubing', 'Advanced', ['Çok açılı algoritmalar', 'Basit X-cross', 'Sınav simülasyonu'], 'Ao12 ≤ 30 sn, sonraki hedef 15–20 sn']]]
+];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+document.getElementById('curr').innerHTML = P.map(([n, c, t, ms]) => `<div class="phase"><h3><span style="background:${C[c]};border:1px solid var(--ln)"></span>${esc(n)} <small class="note" style="font-weight:500">· ${esc(t)}</small></h3><div class="mods">${ms.map(([no, tr, en, ls, ex]) => `<div class="mod"><h4>Modül ${no} · ${esc(tr)}<em>${esc(en)}</em></h4><ol>${ls.map((l) => `<li>${esc(l)}</li>`).join('')}</ol><div class="ex">Yeterlilik sınavı: ${esc(ex)}</div></div>`).join('')}</div></div>`).join('')
+ + `<p class="note" style="margin-top:18px">Her ders sekiz aşamalı döngüyü izler ve 2–4 egzersiz tipi içerir: tanıma, birlikte yapma, sönümlenen ipucu, yardımsız uygulama. Egzersiz durumları her seferinde rastgele ama geçerli küp durumlarından üretilir.</p>`;
+}
+</script>
+</body>
+</html>

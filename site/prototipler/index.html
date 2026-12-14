@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cube Academy prototipleri</title>
+<meta name="claude:search" content="Rubik küpü öğreten Cube Academy uygulaması için üç farklı etkileşimli tasarım prototipi: açık renkli Atölye, koyu performans odaklı Pist ve mobil öncelikli Patika. Her birinde fare, dokunmatik ve klavyeyle çevrilebilen gerçek bir 3D küp, kademeli ipucu veren ders ekranı, algoritma kütüphanesi, kronometre ve performans paneli bulunur. Speedcubing eğitim uygulaması, küp antrenörü.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;background:light-dark(#fff,#0f1115);color:light-dark(#14161b,#eef0f4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5b8cff;outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ——— seçici ——— */
+.sw{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:10px max(16px,3vw);background:#14161b;color:#fff;border-bottom:1px solid #2a2e36}
+.sw b{font:700 16px 'Inter Tight',sans-serif;white-space:nowrap}
+.sw nav{display:flex;gap:6px;flex-wrap:wrap}
+.sw nav a{color:#c9ced8;text-decoration:none;padding:9px 14px;border-radius:999px;font-size:14px;min-height:40px;display:inline-flex;align-items:center;gap:8px;border:1px solid #333944}
+.sw nav a[aria-current=true]{background:#fff;color:#14161b;border-color:#fff}
+.sw nav a i{font-style:normal;font-weight:700}
+.sw p{margin:0;font-size:13px;color:#aab1bd;flex:1 1 260px}
+.proto{display:none}.proto.on{display:block}
+
+/* ——— ortak ders öğeleri ——— */
+.pad{display:flex;flex-wrap:wrap;gap:6px}
+.pad button{min-width:46px;min-height:44px;border-radius:10px;font:600 15px 'JetBrains Mono',monospace}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0;padding:0;list-style:none}
+.ladder li{font-size:12px;padding:6px 4px;text-align:center;border-radius:8px}
+.mast{display:flex;gap:6px;align-items:center;font-size:13px}
+.mast i{width:22px;height:8px;border-radius:4px;display:inline-block}
+.log{font:500 14px 'JetBrains Mono',monospace;min-height:22px;overflow-wrap:anywhere}
+
+/* ============ A · ATÖLYE ============ */
+.pa{--bg:light-dark(#ffffff,#0f1115);--pn:light-dark(#f3f4f7,#181b21);--ln:light-dark(#e3e5ea,#2a2e37);--ink:light-dark(#14161b,#eef0f4);--mu:light-dark(#596070,#a3aab7);--ac:light-dark(#2448e0,#8aa2ff);--ac2:light-dark(#e8edff,#1d2540);--ok:light-dark(#0b7a4b,#5fd39b);--warn:light-dark(#9a4b00,#ffb169);background:var(--bg);color:var(--ink)}
+.pa .shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 62px)}
+.pa .rail{border-right:1px solid var(--ln);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:62px;height:calc(100vh - 62px)}
+.pa .logo{font:700 19px 'Inter Tight',sans-serif;display:flex;gap:10px;align-items:center;padding:0 10px 18px}
+.pa .rail button{display:flex;gap:12px;align-items:center;border:0;background:none;padding:11px 12px;border-radius:10px;text-align:left;font-size:15px;color:var(--mu);min-height:44px}
+.pa .rail button[aria-current=true]{background:var(--ac2);color:var(--ac);font-weight:600}
+.pa .rail button:hover{color:var(--ink)}
+.pa .rail .foot{margin-top:auto;font-size:13px;color:var(--mu);padding:12px;border-top:1px solid var(--ln)}
+.pa main{padding:clamp(20px,3vw,40px);max-width:1240px}
+.pa h1{font:700 clamp(28px,3.4vw,40px)/1.08 'Inter Tight',sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.pa h2{font:600 19px 'Inter Tight',sans-serif;margin:0 0 12px}
+.pa .sub{color:var(--mu);margin:0 0 26px;max-width:62ch}
+.pa .scr{display:none}.pa .scr.on{display:block}
+.pa .today{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.pa .plan{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pa .plan li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--ln);border-radius:14px}
+.pa .plan .min{font:700 20px 'Inter Tight';color:var(--ac);text-align:center}
+.pa .plan .min small{display:block;font:500 11px Inter;color:var(--mu)}
+.pa .plan strong{display:block;font-weight:600}
+.pa .plan span{color:var(--mu);font-size:14px}
+.pa .plan li.done{opacity:.6}.pa .plan li.done .min{color:var(--ok)}
+.pa .plan li.now{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.pa .btn{border:0;border-radius:10px;padding:11px 18px;min-height:44px;font-weight:600;background:var(--ac);color:light-dark(#fff,#0f1115)}
+.pa .btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--ln)}
+.pa .hero{background:var(--pn);border-radius:20px;padding:20px;display:grid;gap:12px}
+.pa .hero .cube{height:min(380px,70vw)}
+.pa .why{font-size:14px;color:var(--mu);border-top:1px solid var(--ln);padding-top:12px}
+.pa .why b{color:var(--ink)}
+.pa .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.pa .stats div{padding:14px;border-radius:14px;background:var(--pn)}
+.pa .stats b{font:700 24px 'Inter Tight';display:block}
+.pa .stats span{font-size:13px;color:var(--mu)}
+/* ders */
+.pa .lesson{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.9fr);gap:24px;align-items:start}
+.pa .stage{display:flex;gap:4px;margin:0 0 18px;padding:0;list-style:none;flex-wrap:wrap}
+.pa .stage li{flex:1 1 60px;font-size:12px;color:var(--mu);border-top:3px solid var(--ln);padding-top:6px}
+.pa .stage li.d{border-color:var(--ok);color:var(--ink)}.pa .stage li.c{border-color:var(--ac);color:var(--ac);font-weight:600}
+.pa .stagewrap{background:var(--pn);border-radius:20px;padding:14px}
+.pa .stagewrap .cube{height:min(460px,80vw)}
+.pa .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:8px}
+.pa .ctl label{font-size:13px;color:var(--mu);display:flex;gap:8px;align-items:center;margin-left:auto}
+.pa .coach{display:grid;gap:14px}
+.pa .card{border:1px solid var(--ln);border-radius:16px;padding:18px}
+.pa .msg{padding:12px 14px;border-radius:12px;background:var(--ac2);font-size:15px}
+.pa .msg.ok{background:light-dark(#e4f6ec,#12301f);color:var(--ok)}.pa .msg.warn{background:light-dark(#fff1e3,#33220f);color:var(--warn)}
+.pa .ladder li{background:var(--pn);color:var(--mu)}.pa .ladder li.on{background:var(--ac);color:light-dark(#fff,#0f1115)}
+.pa .pad button{background:var(--pn);border:1px solid var(--ln)}
+.pa .mast i{background:var(--ln)}.pa .mast i.on{background:var(--ok)}
+.pa .concept{font-size:15px}
+.pa .concept p{margin:0 0 8px}
+/* yol */
+.pa .mods{display:grid;gap:22px}
+.pa .phase h3{font:600 13px Inter;color:var(--mu);margin:0 0 8px}
+.pa .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.pa .mod{border:1px solid var(--ln);border-radius:14px;padding:14px;display:grid;gap:8px}
+.pa .mod b{font-weight:600}
+.pa .bar{height:6px;border-radius:3px;background:var(--ln);overflow:hidden}.pa .bar i{display:block;height:100%;background:var(--ac)}
+.pa .mod.lock{color:var(--mu)}.pa .mod.m .bar i{background:var(--ok)}
+.pa .mod small{color:var(--mu);font-size:13px}
+/* kütüphane */
+.pa .libgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.pa .alist{display:grid;gap:8px}
+.pa .alist button{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:1px solid var(--ln);background:var(--bg);border-radius:14px;padding:10px 12px;min-height:44px}
+.pa .alist button[aria-pressed=true]{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.pa .alist small{color:var(--mu);font-size:13px;display:block}
+.pa .chip{font-size:12px;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--pn)}
+.pa .s4{background:light-dark(#dff4e8,#143222);color:var(--ok)}.pa .s3{background:var(--ac2);color:var(--ac)}.pa .s2{background:light-dark(#fff0e0,#35230f);color:var(--warn)}
+.pa .adet .cube{height:300px}
+.pa .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.pa .kv div{background:var(--pn);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mu)}
+.pa .kv b{display:block;color:var(--ink);font-size:16px}
+.pa code{font:500 15px 'JetBrains Mono',monospace}
+.pa .stub{border:1px dashed var(--ln);border-radius:16px;padding:28px;color:var(--mu);max-width:60ch}
+@media(max-width:900px){.pa .shell{grid-template-columns:1fr}.pa .rail{position:sticky;top:62px;z-index:5;height:auto;flex-direction:row;overflow-x:auto;padding:8px;background:var(--bg);border-right:0;border-bottom:1px solid var(--ln)}.pa .logo,.pa .rail .foot{display:none}.pa .rail button{flex:none;font-size:14px}.pa .today,.pa .lesson,.pa .libgrid{grid-template-columns:1fr}}
+
+/* ============ B · PİST ============ */
+.pb{--bg:#111316;--pn:#191c21;--p2:#20242a;--ln:#2b3038;--ink:#eceef2;--mu:#9aa2b1;--ac:#ff6b57;--ac2:#3a1f1b;--ok:#4fd18b;--bl:#6fb6ff;background:var(--bg);color:var(--ink);color-scheme:dark;font-family:Inter,sans-serif;min-height:calc(100vh - 62px)}
+.pb .top{display:flex;align-items:center;gap:18px;padding:0 max(16px,3vw);border-bottom:1px solid var(--ln);overflow-x:auto}
+.pb .top b{font:700 17px 'Space Grotesk',sans-serif;white-space:nowrap;padding:16px 0}
+.pb .top nav{display:flex;gap:2px}
+.pb .top nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mu);padding:18px 12px 16px;white-space:nowrap;font-size:14px;min-height:44px}
+.pb .top nav button[aria-current=true]{color:var(--ink);border-color:var(--ac)}
+.pb .top .who{margin-left:auto;font-size:13px;color:var(--mu);white-space:nowrap}
+.pb main{padding:clamp(16px,2.5vw,32px) max(16px,3vw)}
+.pb .scr{display:none}.pb .scr.on{display:block}
+.pb h1{font:700 clamp(26px,3vw,36px)/1.1 'Space Grotesk',sans-serif;margin:0 0 4px}
+.pb h2{font:600 15px 'Space Grotesk';margin:0 0 12px;color:var(--ink)}
+.pb .sub{color:var(--mu);margin:0 0 20px;font-size:15px}
+.pb .box{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px}
+.pb .tm{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}
+.pb .seg{display:inline-flex;background:var(--p2);border-radius:10px;padding:3px;gap:3px}
+.pb .seg button{border:0;background:none;color:var(--mu);padding:8px 14px;border-radius:8px;min-height:40px;font-size:14px}
+.pb .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.pb .scramble{font:500 clamp(16px,1.8vw,20px)/1.5 'JetBrains Mono',monospace;margin:14px 0 4px;word-spacing:4px}
+.pb .clock{font:700 clamp(72px,12vw,150px)/1 'Space Grotesk',sans-serif;text-align:center;padding:clamp(24px,5vw,56px) 0;user-select:none;touch-action:none;border-radius:12px;font-variant-numeric:tabular-nums;cursor:pointer}
+.pb .clock.hold{color:var(--ac)}.pb .clock.ready{color:var(--ok)}.pb .clock.insp{color:var(--bl)}
+.pb .hintline{text-align:center;color:var(--mu);font-size:14px;margin-top:-10px}
+.pb .vcube{height:min(380px,70vw)}
+.pb .avgs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.pb .avgs div{background:var(--p2);border-radius:10px;padding:10px}
+.pb .avgs span{font-size:12px;color:var(--mu);display:block}
+.pb .avgs b{font:700 17px 'Space Grotesk';font-variant-numeric:tabular-nums}
+.pb .times{max-height:320px;overflow:auto;margin:0;padding:0;list-style:none;font:500 14px 'JetBrains Mono',monospace}
+.pb .times li{display:grid;grid-template-columns:36px 1fr auto;padding:7px 4px;border-bottom:1px solid var(--ln)}
+.pb .times li span{color:var(--mu)}
+.pb .net{background:var(--p2);border-radius:10px;padding:10px;margin-bottom:12px}
+.pb .btn{background:var(--ac);color:#1a0d0a;border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px}
+.pb .btn.g{background:var(--p2);color:var(--ink);font-weight:500}
+.pb .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.pb .kpis div{background:var(--pn);padding:14px}
+.pb .kpis span{font-size:12px;color:var(--mu);display:block}
+.pb .kpis b{font:700 24px 'Space Grotesk';font-variant-numeric:tabular-nums}
+.pb .kpis em{font-style:normal;font-size:12px;color:var(--ok)}
+.pb .kpis .na b{color:var(--mu);font-size:15px;font-weight:500}
+.pb .an{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.pb .chart{width:100%;height:220px;display:block}
+.pb .split{display:grid;gap:10px}
+.pb .split div{display:grid;grid-template-columns:110px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px}
+.pb .split i{display:block;height:14px;border-radius:3px;background:var(--bl)}
+.pb .split i.w{background:var(--ac)}
+.pb .split span{text-align:right;font-family:'JetBrains Mono',monospace;font-size:13px}
+.pb .heat{display:grid;gap:6px}
+.pb .heat div{display:grid;grid-template-columns:minmax(0,1fr) 120px 46px;gap:10px;align-items:center;font-size:14px}
+.pb .heat i{height:10px;border-radius:5px;background:var(--p2);overflow:hidden;display:block}.pb .heat i b{display:block;height:100%}
+.pb .modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pb .mode{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px;display:grid;gap:6px;text-align:left}
+.pb .mode b{font:600 16px 'Space Grotesk'}
+.pb .mode span{color:var(--mu);font-size:14px}
+.pb .mode small{font-size:12px;color:var(--mu)}
+.pb .mode.rec{border-color:var(--ac)}
+.pb .mode.rec small{color:var(--ac)}
+.pb .lesson{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
+.pb .lesson .cube{height:min(480px,80vw)}
+.pb .msg{padding:10px 12px;border-radius:8px;background:var(--p2);font-size:15px}
+.pb .msg.ok{color:var(--ok)}.pb .msg.warn{color:#ffb169}
+.pb .ladder li{background:var(--p2);color:var(--mu)}.pb .ladder li.on{background:var(--ac);color:#1a0d0a}
+.pb .pad button{background:var(--p2);border:1px solid var(--ln)}
+.pb .mast i{background:var(--ln)}.pb .mast i.on{background:var(--ok)}
+.pb .side{display:grid;gap:12px;align-content:start}
+.pb .plan{display:grid;gap:8px}
+.pb .plan div{display:grid;grid-template-columns:70px minmax(0,1fr) 54px;gap:12px;padding:12px;background:var(--pn);border:1px solid var(--ln);border-radius:10px;align-items:center}
+.pb .plan b{font-family:'Space Grotesk'}.pb .plan span{color:var(--mu);font-size:14px}.pb .plan em{font-style:normal;font-family:'JetBrains Mono';text-align:right;color:var(--ac)}
+.pb .note{font-size:13px;color:var(--mu);margin-top:10px}
+@media(max-width:980px){.pb .tm,.pb .an,.pb .lesson{grid-template-columns:1fr}.pb .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.pb .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pb .avgs{grid-template-columns:repeat(2,1fr)}}
+
+/* ============ C · PATİKA ============ */
+.pc{--f:#2340c9;--ph:light-dark(#ffffff,#16171c);--pn:light-dark(#f3f3f6,#22242b);--ln:light-dark(#e6e6ec,#2f323b);--ink:light-dark(#17181d,#f1f2f5);--mu:light-dark(#62656f,#a5a9b4);--y:#ffd23f;--yk:#3b2f00;--ok:light-dark(#0b7a4b,#5fd39b);background:var(--f);color:#fff;min-height:calc(100vh - 62px);padding:clamp(20px,3vw,40px) max(16px,3vw);font-family:Nunito,Inter,sans-serif}
+.pc .intro{max-width:1240px;margin:0 auto 22px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end}
+.pc .intro h1{font:800 clamp(28px,3.4vw,42px)/1.05 Nunito,sans-serif;margin:0}
+.pc .intro p{margin:0;max-width:56ch;color:#dfe5ff}
+.pc .phones{display:flex;gap:28px;justify-content:center;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px}
+.pc .phone{flex:none;width:min(360px,88vw);height:740px;border-radius:44px;background:#0b0c10;padding:10px;scroll-snap-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.pc .scrn{height:100%;border-radius:36px;background:var(--ph);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+.pc .body{flex:1;overflow-y:auto;padding:22px 18px 12px}
+.pc .tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ln);padding:6px 6px 14px}
+.pc .tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;font:700 11px Nunito;color:var(--mu);padding:6px 0;min-height:48px}
+.pc .tabs button[aria-current=true]{color:var(--ink)}
+.pc .tabs button[aria-current=true] svg{stroke:var(--f);background:light-dark(#e7ebff,#26306b);border-radius:10px;padding:2px 8px;width:40px;height:26px}
+.pc .t{display:none}.pc .t.on{display:block}
+.pc h2{font:800 26px/1.1 Nunito;margin:0 0 4px}
+.pc .mu{color:var(--mu);font-size:14px;margin:0 0 16px}
+.pc .path{position:relative;display:grid;gap:18px;padding:6px 0 20px}
+.pc .unit{background:var(--pn);border-radius:16px;padding:12px 14px;font-weight:800}
+.pc .unit small{display:block;font-weight:600;color:var(--mu);font-size:13px}
+.pc .node{display:flex;align-items:center;gap:14px;border:0;background:none;text-align:left;padding:0;min-height:60px}
+.pc .node:nth-child(4n+2){margin-left:40px}.pc .node:nth-child(4n+3){margin-left:80px}.pc .node:nth-child(4n){margin-left:40px}
+.pc .dot{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--pn);border:3px solid var(--ln);font:800 18px Nunito;color:var(--mu)}
+.pc .node.m .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.pc .node.cur .dot{background:var(--y);border-color:#e1b100;color:var(--yk);box-shadow:0 0 0 6px light-dark(#fff3c2,#3b3210)}
+.pc .node b{display:block;font-weight:800;color:var(--ink)}.pc .node span{font-size:13px;color:var(--mu)}
+.pc .cta{width:100%;border:0;border-radius:16px;background:var(--y);color:var(--yk);font:800 17px Nunito;padding:15px;min-height:52px}
+.pc .cta.s{background:var(--pn);color:var(--ink)}
+.pc .cube{height:300px;margin:0 -6px}
+.pc .sheet{background:var(--pn);border-radius:20px;padding:14px;display:grid;gap:10px;margin-top:6px}
+.pc .msg{font-size:15px;font-weight:700}
+.pc .msg.ok{color:var(--ok)}.pc .msg.warn{color:light-dark(#9a4b00,#ffb169)}
+.pc .ladder li{background:var(--ph);color:var(--mu);font-weight:700}.pc .ladder li.on{background:var(--f);color:#fff}
+.pc .pad{justify-content:space-between}.pc .pad button{flex:1;background:var(--ph);border:1px solid var(--ln);min-width:0}
+.pc .mast i{background:var(--ln)}.pc .mast i.on{background:var(--ok)}
+.pc .steps{display:flex;gap:4px;margin-bottom:10px}.pc .steps i{flex:1;height:5px;border-radius:3px;background:var(--ln)}.pc .steps i.d{background:var(--ok)}.pc .steps i.c{background:var(--f)}
+.pc .row{display:flex;gap:8px}
+.pc .card{background:var(--pn);border-radius:18px;padding:14px;margin-bottom:12px}
+.pc .big{font:800 34px Nunito}
+.pc .tl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pc .tl li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;background:var(--pn);border-radius:14px;padding:10px 12px}
+.pc .tl li b{display:block}.pc .tl li span{font-size:13px;color:var(--mu)}
+.pc .tl .m{font:800 16px Nunito;text-align:center;color:var(--f)}
+.pc .algc{display:grid;grid-template-columns:80px 1fr;gap:12px;align-items:center;background:var(--pn);border-radius:16px;padding:10px 12px;margin-bottom:8px;border:0;width:100%;text-align:left}
+.pc .algc b{display:block;font-weight:800}.pc .algc code{font:500 13px 'JetBrains Mono';color:var(--mu)}
+.pc .bars{display:flex;align-items:end;gap:6px;height:120px;margin:10px 0}
+.pc .bars div{flex:1;background:var(--f);border-radius:6px 6px 2px 2px;position:relative}
+.pc .bars div.y{background:var(--y)}
+.pc .bars span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--mu)}
+.pc .body.fit{display:flex;flex-direction:column;overflow:hidden;padding:12px 12px 8px}
+.pc .body.fit .t.on{display:flex;flex-direction:column;flex:1;min-height:0}
+.pc .lhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.pc .lhead .steps{flex:1;margin:0}
+.pc .back{border:0;background:var(--pn);border-radius:12px;width:44px;height:44px;display:grid;place-items:center;flex:none}
+.mast .mc{display:none}.pc .lhead .mast span,.pc .lhead .mast i{display:none}.pc .lhead .mast .mc{display:block;font:800 12px Nunito;color:var(--ok);white-space:nowrap;background:light-dark(#e4f6ec,#12301f);padding:6px 9px;border-radius:999px}
+.pc .ltitle{margin:0;font:800 18px/1.2 Nunito;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pc .ltitle span{font-size:12px;color:var(--mu);font-weight:700;white-space:nowrap}
+.pc .lwrap{display:flex;flex-direction:column;flex:1;min-height:0}
+.pc .lwrap .cube{flex:1;min-height:190px;height:auto;margin:0 -12px}
+.pc .tools{display:flex;gap:6px;align-items:center;margin:2px 0 6px}
+.pc .tools button{border:1px solid var(--ln);background:var(--ph);border-radius:12px;min-width:44px;height:40px;display:grid;place-items:center;font:700 13px Nunito;padding:0 12px}
+.pc .tools label{margin-left:auto;font-size:12px;color:var(--mu);display:flex;gap:4px;align-items:center}.pc .tools input{width:72px}
+.pc .lwrap .sheet{margin:0;gap:8px;padding:12px;flex:none}
+.pc .lwrap .msg{font-size:15px;line-height:1.35;max-height:6.2em;overflow-y:auto}
+.pc .lwrap .log{font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:0}
+.pc .hrow{display:flex;gap:10px;align-items:center}
+.pc .hrow .ladder{flex:1;display:flex;gap:5px}
+.pc .hrow .ladder li{font-size:0;flex:1;height:8px;padding:0;border-radius:4px;background:var(--ln)}
+.pc .hrow .ladder li.on{background:var(--f)}
+.pc .cta.hb{width:auto;padding:10px 22px;min-height:44px;font-size:16px}
+.pc .lwrap .pad button{min-height:48px;font-size:16px}
+@media(max-width:600px){
+ .sw{padding:8px 12px;gap:6px}.sw p{display:none}.sw b{font-size:14px;width:100%}.sw nav a{min-height:36px;padding:6px 12px}
+ .pc{padding:0;min-height:0}.pc .intro,.pc .foot{display:none}
+ .pc .phones{display:block;padding:0;overflow:visible}
+ .pc .phone{width:100%;height:calc(100dvh - var(--swh,96px));border-radius:0;padding:0;box-shadow:none;background:none}
+ .pc .phone:not(:first-child){display:none}
+ .pc .scrn{border-radius:0}
+ .pc .tabs{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+.pc .foot{max-width:1240px;margin:8px auto 0;color:#dfe5ff;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="sw">
+  <b>Cube Academy · tasarım prototipleri</b>
+  <nav aria-label="Tasarım alternatifi">
+    <a href="#a" data-p="a"><i>A</i> Atölye</a>
+    <a href="#b" data-p="b"><i>B</i> Pist</a>
+    <a href="#c" data-p="c"><i>C</i> Patika</a>
+  </nav>
+  <p id="swd"></p>
+</header>
+
+<!-- ======================= A · ATÖLYE ======================= -->
+<section class="proto pa" id="pa" aria-label="Tasarım A: Atölye">
+ <div class="shell">
+  <nav class="rail" aria-label="Ana menü">
+   <div class="logo"><svg class="i" viewBox="0 0 24 24" style="width:26px;height:26px;stroke:var(--ac)"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Cube Academy</div>
+   <button data-s="bugun">Bugünkü eğitim</button>
+   <button data-s="yol">Yol haritası</button>
+   <button data-s="ders">İnteraktif dersler</button>
+   <button data-s="ant">Antrenman merkezi</button>
+   <button data-s="kut">Algoritma kütüphanesi</button>
+   <button data-s="kro">Kronometre</button>
+   <button data-s="anl">Performans analizi</button>
+   <div class="foot">Bu hafta 4 / 5 oturum<br>Günlük hedef: 20 dk</div>
+  </nav>
+  <main>
+   <div class="scr" data-s="bugun">
+    <h1>Bugün: beyaz köşeler</h1>
+    <p class="sub">20 dakikalık oturumun hazır. Dünkü tekrar sonuçlarına göre ikinci katman algoritmasına 4 dakika ayrıldı.</p>
+    <div class="today">
+     <div>
+      <ol class="plan">
+       <li class="done"><div class="min">3<small>dk</small></div><div><strong>Isınma: notasyon okuma</strong><span>12 / 12 doğru · ortalama 1,1 sn</span></div><span class="chip s4">Bitti</span></li>
+       <li class="now"><div class="min">8<small>dk</small></div><div><strong>Yeni ders 5.2 · Köşeyi yerine indirme</strong><span>Açıkla → göster → birlikte yap → yardımsız</span></div><button class="btn" data-go="ders">Başla</button></li>
+       <li><div class="min">5<small>dk</small></div><div><strong>Aralıklı tekrar · 3 kart</strong><span>Sarı artı, ikinci katman (sağ), parça bulma</span></div><span class="chip s2">Vadesi geldi</span></li>
+       <li><div class="min">4<small>dk</small></div><div><strong>Yardımsız deneme</strong><span>Rastgele karıştırma · yalnızca ilk iki katman</span></div><span class="chip">Sonra</span></li>
+      </ol>
+      <div class="stats">
+       <div><b>%68</b><span>Bağımsız çözüm oranı</span></div>
+       <div><b>1,4</b><span>İpucu / görev</span></div>
+       <div><b>9</b><span>Ustalaşılan ders</span></div>
+      </div>
+     </div>
+     <div class="hero">
+      <div class="cube" data-cube="hero"></div>
+      <div class="why"><b>Neden bu ders?</b> Beyaz artıyı son 5 denemenin 5'inde ipuçsuz kurdun. Köşelerde ise beyaz çıkartma yukarı baktığında 3 kez ipucu aldın. Ders 5.2 tam bu durumu çalıştırıyor.</div>
+     </div>
+    </div>
+   </div>
+
+   <div class="scr" data-s="ders">
+    <ol class="stage" aria-label="Ders aşamaları">
+     <li class="d">Anlat</li><li class="d">Göster</li><li class="c">Birlikte yap</li><li>Farklı örnek</li><li>İpucu azalır</li><li>Yardımsız</li><li>Ölçüm</li><li>Tekrar planı</li>
+    </ol>
+    <div class="lesson" data-lesson="a">
+     <div class="stagewrap">
+      <div class="cube" data-r="cube"></div>
+      <div class="ctl">
+       <button class="btn ghost" data-r="undo">Geri al</button>
+       <button class="btn ghost" data-r="replay">Yeniden oynat</button>
+       <button class="btn ghost" data-r="new">Farklı örnek</button>
+       <label>Hız <input type="range" min="0.4" max="2" step="0.1" value="1" data-r="speed" id="a-speed"></label>
+      </div>
+     </div>
+     <div class="coach">
+      <div>
+       <h1 style="font-size:28px">5.2 · Köşeyi yerine indirme</h1>
+       <p class="sub" style="margin:0">Corner insertion · Beyaz alta, yeşil öne bakacak şekilde tut.</p>
+      </div>
+      <div class="card concept">
+       <p><b>Problem:</b> Köşe üst katmanda; onu alttaki yuvasına indirmek, ama beyaz artıyı bozmamak istiyoruz.</p>
+       <p><b>Fikir:</b> <code>R</code> yuvayı yukarı kaldırır, <code>U</code> köşeyi yuvaya taşır, <code>R'</code> yuvayı geri indirir. Üç hareket, bir “aç-koy-kapat” cümlesi.</p>
+      </div>
+      <div class="msg" data-r="msg" aria-live="polite"></div>
+      <div>
+       <ul class="ladder" data-r="ladder"></ul>
+       <div style="display:flex;gap:8px;margin-top:8px;align-items:center"><button class="btn ghost" data-r="hint">İpucu al</button><span style="font-size:13px;color:var(--mu)">Her ipucu bir öncekinden daha fazlasını söyler.</span></div>
+      </div>
+      <div class="pad" data-r="pad"></div>
+      <div class="card" style="display:grid;gap:8px">
+       <div class="log" data-r="log"></div>
+       <div class="mast" data-r="mast"></div>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="scr" data-s="yol">
+    <h1>Öğrenme yol haritası</h1>
+    <p class="sub">Bir modülü, yeterlilik sınavını geçmeden açmıyoruz. Yeşil: ustalaşıldı · mavi: sürüyor · gri: kilitli.</p>
+    <div class="mods" data-r="modmap"></div>
+   </div>
+
+   <div class="scr" data-s="kut">
+    <h1>Algoritma kütüphanesi</h1>
+    <p class="sub">Her algoritma önce hangi problemi çözdüğüyle gelir. Durumlar aralıklı tekrar sonuçlarından hesaplanır.</p>
+    <div class="libgrid">
+     <div class="alist" data-r="alist"></div>
+     <div class="adet card" data-r="adet"></div>
+    </div>
+   </div>
+   <div class="scr" data-s="stub"><div class="stub"><h2>Bu ekran A prototipinde taslak</h2><p>Atölye yönü; bugünkü plan, ders deneyimi, yol haritası ve kütüphane ekranlarıyla gösteriliyor. Antrenman, kronometre ve analiz ekranlarının ayrıntılı hâli B · Pist prototipinde. Seçilen yön bunları kendi diline uyarlar.</p><a href="#b">B · Pist prototipini aç</a></div></div>
+  </main>
+ </div>
+</section>
+
+<!-- ======================= B · PİST ======================= -->
+<section class="proto pb" id="pb" aria-label="Tasarım B: Pist">
+ <div class="top">
+  <b>CUBE/ACADEMY</b>
+  <nav aria-label="Ana menü">
+   <button data-s="bugun">Bugün</button><button data-s="yol">Yol haritası</button><button data-s="ders">Dersler</button><button data-s="ant">Antrenman</button><button data-s="kut">Kütüphane</button><button data-s="kro">Kronometre</button><button data-s="anl">Analiz</button>
+  </nav>
+  <span class="who">Gün 9 · Başlangıç yöntemi</span>
+ </div>
+ <main>
+  <div class="scr" data-s="kro">
+   <div class="tm">
+    <div class="box">
+     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <div class="seg" role="group" aria-label="Küp türü"><button data-src="fiz" aria-pressed="true">Fiziksel küp</button><button data-src="san" aria-pressed="false">Sanal küp</button></div>
+      <label style="font-size:14px;color:var(--mu);display:flex;gap:8px;align-items:center"><input type="checkbox" id="b-insp"> 15 sn inceleme (WCA)</label>
+     </div>
+     <div class="scramble" data-r="scr" aria-live="polite"></div>
+     <div data-r="fiz">
+      <div class="clock" data-r="clock" tabindex="0" role="timer" aria-label="Kronometre. Boşluk tuşunu basılı tut, bırakınca başlar.">0.00</div>
+      <p class="hintline" data-r="hl">Boşluğu (ya da ekranı) basılı tut, yeşile dönünce bırak.</p>
+     </div>
+     <div data-r="san" hidden>
+      <div class="vcube" data-r="vcube"></div>
+      <p class="hintline" style="margin-top:6px"><span data-r="vclock" style="font:700 28px 'Space Grotesk';color:var(--ink)">0.00</span><br>İlk hamlede süre başlar, küp çözülünce durur. Klavye: R L U D F B, Shift = ters.</p>
+     </div>
+    </div>
+    <div class="side">
+     <div class="box"><div class="net" data-r="net"></div>
+      <div class="avgs" data-r="avgs" style="margin-top:0"></div></div>
+     <div class="box"><h2 data-r="listh">Oturum · fiziksel</h2><ol class="times" data-r="times" reversed></ol>
+      <p class="note" data-r="note"></p></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="scr" data-s="anl">
+   <h1>Performans analizi</h1>
+   <p class="sub">Son 30 gün · örnek veri. Fiziksel küpte ölçülemeyen değerler tahmin edilmez, boş bırakılır.</p>
+   <div class="seg" role="group" aria-label="Veri kaynağı" style="margin-bottom:14px"><button data-an="san" aria-pressed="true">Sanal küp</button><button data-an="fiz" aria-pressed="false">Fiziksel küp</button></div>
+   <div class="kpis" data-r="kpis"></div>
+   <div class="an">
+    <div class="box"><h2>Çözüm süresi ve Ao5 · ilk bağımsız çözümden bu yana</h2><svg class="chart" data-r="chart" role="img" aria-label="Çözüm süreleri grafiği"></svg></div>
+    <div class="box"><h2>Aşama bazlı süre · son 12 çözüm ortalaması</h2><div class="split" data-r="split"></div><p class="note">En büyük kazanç: beyaz köşeler. Önerilen mod: “Köşe tanıma, 4 dk”.</p></div>
+    <div class="box"><h2>Algoritma başarı oranı</h2><div class="heat" data-r="heat"></div></div>
+    <div class="box"><h2>Haftalık gelişim · ortalama süre (sn)</h2><div class="split" data-r="week"></div></div>
+   </div>
+  </div>
+
+  <div class="scr" data-s="ant">
+   <h1>Antrenman merkezi</h1>
+   <p class="sub">Turuncu çerçeveli modlar bugünkü zayıf noktalarına göre öneriliyor. Her egzersiz rastgele ama geçerli küp durumları üretir.</p>
+   <div class="modes" data-r="modes"></div>
+  </div>
+
+  <div class="scr" data-s="bugun">
+   <h1>Bugünkü oturum · 20 dk</h1>
+   <p class="sub">Sıra, aralıklı tekrar vadesine ve son hatalarına göre kuruldu.</p>
+   <div class="plan">
+    <div><b>03:00</b><span>Isınma · notasyon okuma (12 kart)</span><em>✓</em></div>
+    <div><b>08:00</b><span>Ders 5.2 · köşeyi yerine indirme</span><em>şimdi</em></div>
+    <div><b>05:00</b><span>Tekrar · sarı artı, ikinci katman sağ, parça bulma</span><em>3 kart</em></div>
+    <div><b>04:00</b><span>Yardımsız iki katman · kronometreli</span><em>—</em></div>
+   </div>
+   <p style="margin-top:16px"><button class="btn" data-go="ders">Derse başla</button> <button class="btn g" data-go="kro">Kronometreyi aç</button></p>
+  </div>
+
+  <div class="scr" data-s="ders">
+   <div class="lesson" data-lesson="b">
+    <div class="box" style="padding:8px"><div class="cube" data-r="cube"></div>
+     <div style="display:flex;flex-wrap:wrap;gap:8px;padding:8px">
+      <button class="btn g" data-r="undo">Geri al</button><button class="btn g" data-r="replay">Yeniden oynat</button><button class="btn g" data-r="new">Farklı örnek</button>
+      <label style="margin-left:auto;font-size:13px;color:var(--mu);display:flex;gap:8px;align-items:center">Hız <input type="range" min="0.4" max="2" step="0.1" value="1" data-r="speed" id="b-speed"></label></div></div>
+    <div class="side">
+     <div class="box"><h1 style="font-size:24px">5.2 · Köşe yerleştirme</h1><p class="note" style="margin:4px 0 0">Corner insertion · <code>R U R'</code> = aç, koy, kapat</p></div>
+     <div class="msg" data-r="msg" aria-live="polite"></div>
+     <div class="box"><ul class="ladder" data-r="ladder"></ul><p style="margin:10px 0 0"><button class="btn" data-r="hint">İpucu</button></p></div>
+     <div class="box"><div class="pad" data-r="pad"></div></div>
+     <div class="box"><div class="log" data-r="log"></div><div class="mast" data-r="mast" style="margin-top:8px"></div></div>
+    </div>
+   </div>
+  </div>
+  <div class="scr" data-s="stub"><div class="box" style="max-width:60ch"><h2>Bu ekran B prototipinde taslak</h2><p class="note" style="font-size:15px">Pist yönü; kronometre, analiz, antrenman merkezi, günlük plan ve ders ekranlarıyla gösteriliyor. Yol haritası ve kütüphanenin ayrıntılı hâlleri A ve C prototiplerinde.</p></div></div>
+ </main>
+</section>
+
+<!-- ======================= C · PATİKA ======================= -->
+<section class="proto pc" id="pc" aria-label="Tasarım C: Patika">
+ <div class="intro"><h1>Patika: cepte, adım adım</h1><p>Mobil öncelikli. Yedi ana bölüm telefonda beş sekmeye iner: dersler yol haritasının içinde, kronometre antrenmanın içinde. Her telefon ayrı çalışır.</p></div>
+ <div class="phones" data-r="phones"></div>
+ <p class="foot">Örnek kullanıcı verisi. Kaydırarak üç telefonu da görebilirsin.</p>
+</section>
+
+<template id="ctpl">
+ <div class="phone"><div class="scrn">
+  <div class="body">
+   <div class="t" data-t="bugun">
+    <p class="mu" style="margin:0">Cumartesi · gün 9</p>
+    <h2>Bugün 20 dakika</h2>
+    <p class="mu">Dört adım. Sıra senin hatalarına göre kuruldu.</p>
+    <ul class="tl">
+     <li><div class="m">✓</div><div><b>Notasyon ısınması</b><span>3 dk · 12/12</span></div></li>
+     <li style="outline:3px solid var(--y)"><div class="m">8</div><div><b>Köşeyi yerine indir</b><span>Ders 5.2 · yeni</span></div></li>
+     <li><div class="m">5</div><div><b>3 tekrar kartı</b><span>Sarı artı vadesi geldi</span></div></li>
+     <li><div class="m">4</div><div><b>Yardımsız deneme</b><span>İlk iki katman</span></div></li>
+    </ul>
+    <p style="margin-top:16px"><button class="cta" data-go="ders">Devam et</button></p>
+   </div>
+   <div class="t" data-t="yol">
+    <h2>Yol haritası</h2><p class="mu">Modül 5 / 21 · Beyaz köşeler</p>
+    <div class="path">
+     <div class="unit">Modül 4 · Beyaz artı<small>Yeterlilik sınavı: geçti · %92</small></div>
+     <button class="node m"><span class="dot">✓</span><span><b>Artıyı planla</b><span>Ustalaşıldı</span></span></button>
+     <div class="unit">Modül 5 · Beyaz köşeler<small>3 dersten 1'i tamam</small></div>
+     <button class="node m"><span class="dot">✓</span><span><b>5.1 Köşeyi bul</b><span>Ustalaşıldı</span></span></button>
+     <button class="node cur" data-go="ders"><span class="dot">5.2</span><span><b>Yerine indir</b><span>Şimdi · 8 dk</span></span></button>
+     <button class="node"><span class="dot">5.3</span><span><b>Beyaz yukarıdaysa</b><span>Kilitli</span></span></button>
+     <button class="node"><span class="dot">S</span><span><b>Yeterlilik sınavı</b><span>3 ipuçsuz katman</span></span></button>
+     <div class="unit" style="opacity:.6">Modül 6 · İkinci katman<small>Kilitli</small></div>
+    </div>
+   </div>
+   <div class="t" data-t="ders">
+    <div class="lhead">
+     <button class="back" data-go="yol" aria-label="Yol haritasına dön"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+     <div class="steps" aria-label="Ders aşaması 3 / 8: Birlikte yap"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i></div>
+     <div class="mast" data-r="mast" title="Ustalık: 3 ipuçsuz başarı"></div>
+    </div>
+    <div data-lesson="c" class="lwrap">
+     <p class="ltitle">5.2 · Köşeyi yerine indir <span>Birlikte yap</span></p>
+     <div class="cube" data-r="cube"></div>
+     <div class="tools">
+      <button data-r="undo" aria-label="Geri al"><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button data-r="replay" aria-label="Yeniden oynat"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+      <button data-r="new">Farklı örnek</button>
+      <label>Hız <input type="range" min="0.4" max="2" step="0.1" value="1" data-r="speed" aria-label="Animasyon hızı"></label>
+     </div>
+     <div class="sheet">
+      <div class="msg" data-r="msg" aria-live="polite"></div>
+      <div class="log" data-r="log"></div>
+      <div class="hrow"><ul class="ladder" data-r="ladder" aria-label="İpucu seviyesi"></ul><button class="cta hb" data-r="hint">İpucu</button></div>
+      <div class="pad" data-r="pad"></div>
+     </div>
+    </div>
+   </div>
+   <div class="t" data-t="kut">
+    <h2>Algoritmalar</h2><p class="mu">Önce ne işe yaradığı, sonra hareketler.</p>
+    <div data-r="calgs"></div>
+   </div>
+   <div class="t" data-t="anl">
+    <h2>İlerleme</h2><p class="mu">Sanal küp · son 7 gün · örnek veri</p>
+    <div class="card"><span class="mu" style="margin:0">Ortalama çözüm</span><div class="big">1:52</div><span class="mu" style="margin:0">geçen haftaya göre 23 sn daha hızlı</span>
+     <div class="bars"><div style="height:92%"><span>Pt</span></div><div style="height:86%"><span>Sa</span></div><div style="height:80%"><span>Ça</span></div><div style="height:78%"><span>Pe</span></div><div style="height:70%"><span>Cu</span></div><div style="height:66%"><span>Ct</span></div><div class="y" style="height:61%"><span>Pz</span></div></div></div>
+    <div class="card" style="margin-top:28px"><b>Bağımsız çözüm oranı</b><div class="big">%68</div><span class="mu" style="margin:0">Hedef: %90 olunca hızlanma modülü açılır.</span></div>
+    <div class="card"><b>Fiziksel küp</b><p class="mu" style="margin:4px 0 0">Süre: 2:04 ort. · Hareket sayısı ve TPS fiziksel küpte ölçülemiyor, gösterilmiyor.</p></div>
+   </div>
+  </div>
+  <nav class="tabs" aria-label="Sekmeler">
+   <button data-t="bugun"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>Bugün</button>
+   <button data-t="yol"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg>Yol</button>
+   <button data-t="ders"><svg class="i" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Ders</button>
+   <button data-t="kut"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h6v16H4zM14 4l5 1-3 15-5-1z"/></svg>Kütüphane</button>
+   <button data-t="anl"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>İlerleme</button>
+  </nav>
+ </div></div>
+</template>
+
+<script src="./cube-engine.js"></script>
+<script src="./cube-view.js"></script>
+<script src="./tutor.js"></script>
+<script>
+{
+const E = CubeEngine, T = Tutor;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+/* ——— prototip seçici ——— */
+const DESC = { a: 'Açık, sakin, odaklı. Büyük küp sahnesi ve yanında bir koç paneli. İnteraktif öğrenme deneyiminden ilham alır.', b: 'Koyu, veri yoğun, sporcu odaklı. Kronometre, ortalamalar ve aşama analizi ön planda. Antrenman takibinden ilham alır.', c: 'Mobil öncelikli, sıcak ve tek elle kullanılır. Görsel bir öğrenme patikası ve kısa adımlar. Günlük alışkanlık akışından ilham alır.' };
+function route() {
+  const h = (location.hash || '#a').slice(1); const p = ['a', 'b', 'c'].includes(h) ? h : 'a';
+  $$('.proto').forEach((s) => s.classList.toggle('on', s.id === 'p' + p));
+  $$('.sw nav a').forEach((a) => a.setAttribute('aria-current', a.dataset.p === p));
+  $('#swd').textContent = DESC[p];
+  if (p === 'c') initC();
+  if (p === 'b') initB();
+}
+addEventListener('hashchange', route);
+
+/* ——— ortak ders motoru ——— */
+function mountLesson(root) {
+  if (root._lesson) return root._lesson;
+  const q = (s) => root.querySelector(`[data-r=${s}]`) || root.parentElement.querySelector(`[data-r=${s}]`);
+  let task, hint = 0, moves = 0, hintsUsed = 0, prevD = 0, streak = store.get('ca-streak', 0), t0, moveLog = [];
+  const view = new CubeView(q('cube'), { onMove: (m) => after(m) });
+  const say = (t, k = '') => { const m = q('msg'); m.className = (m.className.split(' ').filter((c) => !['ok', 'warn'].includes(c)).join(' ') + ' ' + k).trim(); m.innerHTML = t; };
+  const dist = () => { const p = T.shortest(view.cube, task.goal, task.moves, 6); return p ? p.length : 99; };
+  const ladder = () => { q('ladder').innerHTML = T.HINTS.map((h, i) => `<li class="${i < hint ? 'on' : ''}" title="${esc(h.t)}">${i + 1}. ${h.k}</li>`).join(''); };
+  const mast = () => { q('mast').innerHTML = `<span>Ustalık</span>${[0, 1, 2].map((i) => `<i class="${i < streak ? 'on' : ''}"></i>`).join('')}<span>${streak >= 3 ? 'Sonraki ders açıldı' : `${3 - streak} ipuçsuz başarı daha`}</span><b class="mc">Ustalık ${streak}/3</b>`; };
+  const logr = () => { q('log').textContent = moveLog.length ? 'Hamlelerin: ' + moveLog.join(' ') : 'Henüz hamle yok. Küpü sürükleyerek, tuşlarla ya da aşağıdaki düğmelerle çevir.'; };
+  function start() {
+    task = T.cornerTask(); view.setState(task.setup); view.highlight(null); view.hideArrow();
+    hint = 0; moves = 0; hintsUsed = 0; moveLog = []; t0 = performance.now(); prevD = dist();
+    ladder(); mast(); logr();
+    say('<b>Görev:</b> Beyaz-yeşil-turuncu köşeyi alttaki <b>ön-sağ</b> yuvaya yerleştir. Beyaz artı bozulmadan kalmalı.');
+  }
+  function after(m) {
+    moves++; moveLog.push(m); logr(); view.highlight(null); view.hideArrow();
+    if (task.goal(view.cube)) {
+      const sec = ((performance.now() - t0) / 1000).toFixed(1);
+      const clean = hintsUsed === 0 && moves <= prevOpt + 2;
+      streak = clean ? Math.min(3, streak + 1) : 0; store.set('ca-streak', streak); mast();
+      say(`<b>Yerleşti.</b> ${moves} hamle (en kısa: ${prevOpt}), ${sec} sn, ${hintsUsed} ipucu. ${clean ? 'İpuçsuz başarı sayıldı.' : 'İpucu kullandığın için ustalık sayacı sıfırlandı. “Farklı örnek” ile benzer bir durumu ipuçsuz dene.'}`, 'ok');
+      view.highlight([task.pieceId], false);
+      return;
+    }
+    const d = dist();
+    if (d < prevD) say(`Doğru yöndesin. Hedefe en az ${d} hamle kaldı.`);
+    else if (d >= 99) say('Küp görev alanından çok uzaklaştı. Geri al ile dönebilir ya da “Farklı örnek” ile yeniden başlayabilirsin.', 'warn');
+    else say(`Bu hamle seni hedeften uzaklaştırdı. Hata sayılmaz, başka bir yoldan da çözebilirsin. Şu an en az ${d} hamle gerekiyor.`, 'warn');
+    prevD = d;
+  }
+  let prevOpt = 0;
+  function nextHint() {
+    if (task.goal(view.cube)) return;
+    hint = Math.min(4, hint + 1); hintsUsed++; ladder();
+    const p = T.shortest(view.cube, task.goal, task.moves, 6) || [];
+    if (hint === 1) { view.highlight([task.pieceId]); say('<b>Odak:</b> Parlak köşeye bak: beyaz-yeşil-turuncu. Beyaz yüzü şu anda hangi yöne bakıyor?'); }
+    if (hint === 2) { const slot = view.cube.cubies.find((c) => c.pos.join() === task.slot.join()); view.highlight([task.pieceId, slot.id]); say('<b>Hedef:</b> İkinci parlak konum: alt katmanda, yeşil ve turuncu merkezlerin arasındaki ön-sağ köşe.'); }
+    if (hint === 3 && p[0]) { view.showArrow(p[0]); say('<b>Yön:</b> Oktaki katmanı ok yönünde bir kez çevir.'); }
+    if (hint >= 4 && p[0]) { view.showArrow(p[0]); say(`<b>Hareket:</b> <code>${esc(p[0])}</code> yap. Sonrasını yine kendin bulmayı dene; gerekirse ipucu merdiveni baştan açılır.`); hint = 0; }
+  }
+  q('hint').onclick = nextHint;
+  q('undo').onclick = () => view.undo();
+  q('new').onclick = () => { start(); prevOpt = prevD; };
+  q('replay').onclick = () => view.replay(task.setup, { arrows: true, slow: true });
+  q('speed').oninput = (e) => (view.speed = +e.target.value);
+  q('pad').innerHTML = ['R', "R'", 'U', "U'", 'F', "F'"].map((m) => `<button data-m="${m}" aria-label="${m} hareketi">${m}</button>`).join('');
+  q('pad').onclick = (e) => { const b = e.target.closest('button'); if (b) view.play(b.dataset.m, { arrows: true }); };
+  start(); prevOpt = prevD;
+  return (root._lesson = { view, start });
+}
+
+/* ——— ekran geçişleri (A ve B) ——— */
+function screens(sec, impl, onShow) {
+  const navBtns = $$('[data-s]', sec).filter((b) => b.tagName === 'BUTTON');
+  const show = (s) => {
+    const k = impl.includes(s) ? s : 'stub';
+    $$('.scr', sec).forEach((x) => x.classList.toggle('on', x.dataset.s === k));
+    navBtns.forEach((b) => b.setAttribute('aria-current', b.dataset.s === s));
+    onShow && onShow(k);
+  };
+  navBtns.forEach((b) => (b.onclick = () => show(b.dataset.s)));
+  sec.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go); });
+  return show;
+}
+
+/* ——— A · Atölye ——— */
+const MODS = [
+  ['Temeller', [['Küp anatomisi', 1, 'Merkez, kenar, köşe'], ['Renk ilişkileri', 1, 'Karşıt renkler, komşular'], ['Yönler ve notasyon', 1, 'R U F L D B ve ters'], ['Hareket dizileri', 1, 'Okuma ve uygulama']]],
+  ['Başlangıç yöntemi', [['Beyaz artı', 1, 'Yeterlilik: %92'], ['Beyaz köşeler', .4, '3 dersten 1'], ['İkinci katman', 0, ''], ['Sarı artı', 0, ''], ['Son katmanı tamamla', 0, ''], ['İlk bağımsız çözüm', 0, 'Ara sınav']]],
+  ['Akıcılık', [['Başlangıç yönteminde hızlanma', 0, ''], ['Intuitive F2L', 0, ''], ['2-look OLL', 0, ''], ['2-look PLL', 0, '']]],
+  ['Speedcubing', [['Full PLL', 0, ''], ['Full OLL', 0, ''], ['Finger tricks', 0, ''], ['Lookahead', 0, ''], ['Cross planning', 0, ''], ['Turn efficiency', 0, ''], ['İleri seviye', 0, '']]]
+];
+let aInit = false;
+function initA() {
+  if (aInit) return; aInit = true;
+  const sec = $('#pa');
+  let hero, libView, curAlg = T.ALGS[0];
+  $('[data-r=modmap]', sec).innerHTML = MODS.map(([ph, ms], pi) => `<div class="phase"><h3>${esc(ph)}</h3><div class="row">${ms.map(([n, p, s], i) => `<div class="mod ${p === 1 ? 'm' : p === 0 ? 'lock' : ''}"><b>${esc(n)}</b><div class="bar"><i style="width:${p * 100}%"></i></div><small>${p === 1 ? 'Ustalaşıldı' : p > 0 ? 'Sürüyor' : 'Kilitli'}${s ? ' · ' + esc(s) : ''}</small></div>`).join('')}</div></div>`).join('');
+  const alist = $('[data-r=alist]', sec);
+  const renderList = () => (alist.innerHTML = T.ALGS.map((a) => `<button data-id="${a.id}" aria-pressed="${a === curAlg}">${T.llDiagram(a.alg, { size: 60 })}<span><b>${esc(a.name)}</b><small>${esc(a.en)} · ${esc(a.group)}</small></span><span class="chip s${a.status}">${T.STATUS[a.status]}</span></button>`).join(''));
+  const renderDet = () => {
+    const a = curAlg, d = $('[data-r=adet]', sec);
+    d.innerHTML = `<h2 style="font-size:24px;margin:0">${esc(a.name)}</h2><p class="sub" style="margin:4px 0 12px">${esc(a.en)} · ${esc(a.use)}</p>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="text-align:center;font-size:13px;color:var(--mu)">${T.llDiagram(a.alg, { size: 96, label: 'Başlangıç görünümü' })}<br>Başlangıç</div><span aria-hidden="true" style="font-size:22px;color:var(--mu)">→</span><div style="text-align:center;font-size:13px;color:var(--mu)">${T.llDiagram('', { size: 96, label: 'Hedef görünüm' })}<br>Hedef</div></div>
+      <p style="margin:14px 0 6px"><code>${esc(a.alg)}</code></p>
+      <div class="cube" data-r="lcube"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-r="lplay">Yavaş oynat</button><button class="btn ghost" data-r="lreset">Başa al</button></div>
+      <div class="kv"><div>Başarı oranı<b>${a.success == null ? '—' : '%' + a.success}</b></div><div>Ortalama uygulama<b>${a.avg == null ? '—' : String(a.avg).replace('.', ',') + ' sn'}</b></div><div>Son tekrar<b>${esc(a.last)}</b></div><div>Sonraki tekrar<b>${esc(a.next)}</b></div></div>
+      <p style="font-size:14px;margin:0 0 6px"><b>Parmak hareketleri:</b> ${esc(a.finger)}</p>
+      ${a.alts.length ? `<p style="font-size:14px;margin:0"><b>Alternatif:</b> ${a.alts.map(esc).join(' · ')}</p>` : ''}`;
+    const v = new CubeView($('[data-r=lcube]', d), { vx: -32, vy: -30 });
+    const setup = 'z2 ' + E.invertAlg(a.alg);
+    v.setState(setup);
+    $('[data-r=lplay]', d).onclick = () => { v.setState(setup); v.play(a.alg, { arrows: true, slow: true }); };
+    $('[data-r=lreset]', d).onclick = () => v.setState(setup);
+  };
+  alist.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; curAlg = T.ALGS.find((a) => a.id === b.dataset.id); renderList(); renderDet(); };
+  renderList();
+  const show = screens(sec, ['bugun', 'ders', 'yol', 'kut'], (k) => {
+    if (k === 'bugun' && !hero) { hero = new CubeView($('[data-cube=hero]', sec)); let t, sd = 1; do { t = T.cornerTask(E.seeded(sd++)); } while (new E.Cube().apply(t.setup).cubies[t.pieceId].pos.join() !== '1,1,1' && sd < 60); hero.setState(t.setup); hero.highlight([t.pieceId], false); }
+    if (k === 'ders') mountLesson($('[data-lesson=a]', sec));
+    if (k === 'kut' && !libView) { libView = true; renderDet(); }
+  });
+  show('bugun');
+}
+
+/* ——— B · Pist ——— */
+let bInit = false;
+function initB() {
+  if (bInit) return; bInit = true;
+  const sec = $('#pb'), q = (s) => $(`[data-r=${s}]`, sec);
+  // örnek oturum (fiziksel) — süreler ms
+  const sample = [148200, 139900, 151300, 131800, 128400, 140100, 122700, 125900, 119300, 133600, 117800, 121400];
+  let src = 'fiz', data = store.get('ca-proto-times2', { fiz: sample.map((t) => ({ t })), san: [] });
+  let scramble = E.scramble(20);
+  const net = () => { q('net').innerHTML = T.netSVG(new E.Cube().apply(scramble), 13); q('scr').textContent = scramble; };
+  const render = () => {
+    const L = data[src], ts = L.map((x) => x.t);
+    const best = ts.length ? Math.min(...ts) : null, mean = ts.length ? ts.reduce((a, b) => a + b, 0) / ts.length : null;
+    q('avgs').innerHTML = [['Ao5', T.aoN(ts, 5)], ['Ao12', T.aoN(ts, 12)], ['En iyi', best], ['Ortalama', mean]].map(([k, v]) => `<div><span>${k}</span><b>${T.fmt(v)}</b></div>`).join('');
+    q('listh').textContent = `Oturum · ${src === 'fiz' ? 'fiziksel' : 'sanal'} · ${L.length} çözüm`;
+    q('times').innerHTML = L.map((x, i) => `<li><span>${i + 1}</span>${T.fmt(x.t)}<span>${x.m ? `${x.m} h · ${(x.m / (x.t / 1000)).toFixed(1)} TPS` : ''}</span></li>`).reverse().join('');
+    q('note').textContent = src === 'fiz' ? 'Fiziksel küpte yalnızca süre ölçülür. Hareket sayısı ve TPS bilinmediği için gösterilmez. İlk 12 süre örnek veridir.' : 'Sanal küpte süre, hareket sayısı ve TPS otomatik ölçülür.';
+  };
+  const add = (rec) => { data[src].push(rec); store.set('ca-proto-times2', data); scramble = E.scramble(20); net(); render(); if (src === 'san') setupV(); };
+  // fiziksel kronometre
+  const clock = q('clock'); let st = 'idle', holdT, startT, raf, inspT;
+  const fmtLive = (ms) => (ms / 1000).toFixed(2);
+  const tick = () => { clock.textContent = fmtLive(performance.now() - startT); raf = requestAnimationFrame(tick); };
+  const insp = () => { const left = 15 - Math.floor((performance.now() - inspT) / 1000); clock.textContent = left > 0 ? left : '+2'; raf = requestAnimationFrame(insp); };
+  const down = () => {
+    if (st === 'run') { cancelAnimationFrame(raf); const t = performance.now() - startT; clock.textContent = fmtLive(t); st = 'stopped'; add({ t: Math.round(t) }); return; }
+    if (st === 'idle' && $('#b-insp').checked) { st = 'insp'; clock.className = 'clock insp'; inspT = performance.now(); insp(); q('hl').textContent = 'İnceleme: hazır olunca basılı tut.'; return; }
+    if (st === 'idle' || st === 'insp') { st = st === 'insp' ? 'hold-i' : 'hold'; clock.classList.add('hold'); holdT = setTimeout(() => { clock.classList.remove('hold'); clock.classList.add('ready'); st = 'ready'; }, 300); }
+  };
+  const up = () => {
+    if (st === 'stopped') { st = 'idle'; return; }
+    if (st === 'ready') { cancelAnimationFrame(raf); clock.className = 'clock'; st = 'run'; startT = performance.now(); tick(); q('hl').textContent = 'Durdurmak için herhangi bir an bas.'; return; }
+    if (st === 'hold' || st === 'hold-i') { clearTimeout(holdT); clock.classList.remove('hold'); st = st === 'hold-i' ? 'insp' : 'idle'; }
+  };
+  clock.addEventListener('pointerdown', (e) => { e.preventDefault(); down(); });
+  clock.addEventListener('pointerup', up);
+  clock.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) down(); } });
+  clock.addEventListener('keyup', (e) => { if (e.code === 'Space') { e.preventDefault(); up(); } });
+  // sanal küp modu
+  let vview, vrun = false, vt0, vm = 0, vraf;
+  const vtick = () => { q('vclock').textContent = fmtLive(performance.now() - vt0); vraf = requestAnimationFrame(vtick); };
+  const setupV = () => {
+    if (!vview) vview = new CubeView(q('vcube'), { onMove: () => {
+      if (!vrun) { vrun = true; vt0 = performance.now(); vm = 0; vtick(); }
+      vm++;
+      if (vview.cube.isSolved()) { cancelAnimationFrame(vraf); vrun = false; const t = Math.round(performance.now() - vt0); q('vclock').textContent = fmtLive(t); add({ t, m: vm }); }
+    } });
+    vview.setState(scramble); vrun = false; cancelAnimationFrame(vraf); q('vclock').textContent = '0.00';
+  };
+  $$('[data-src]', sec).forEach((b) => (b.onclick = () => {
+    src = b.dataset.src; $$('[data-src]', sec).forEach((x) => x.setAttribute('aria-pressed', x === b));
+    q('fiz').hidden = src !== 'fiz'; q('san').hidden = src !== 'san';
+    if (src === 'san') setupV(); render();
+  }));
+  net(); render();
+
+  // analiz
+  const series = Array.from({ length: 30 }, (_, i) => Math.round((170 - i * 2.1 + Math.sin(i * 1.7) * 9 + (i % 7 === 3 ? 14 : 0)) * 10) / 10);
+  const drawChart = () => {
+    const svg = q('chart'), W = svg.clientWidth || 600, H = 220, P = 34;
+    const mn = 90, mx = 190, x = (i) => P + (i / (series.length - 1)) * (W - P - 10), y = (v) => 10 + (1 - (v - mn) / (mx - mn)) * (H - 40);
+    const ao5 = series.map((_, i) => (i >= 4 ? T.aoN(series.slice(0, i + 1), 5) : null));
+    let g = '';
+    for (const v of [100, 130, 160, 190]) g += `<line x1="${P}" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" stroke="#2b3038"/><text x="0" y="${y(v) + 4}" fill="#9aa2b1" font-size="11">${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}</text>`;
+    g += series.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#6fb6ff" opacity=".7"/>`).join('');
+    g += `<path d="${ao5.map((v, i) => (v == null ? '' : `${i === 4 ? 'M' : 'L'}${x(i)} ${y(v)}`)).join('')}" fill="none" stroke="#ff6b57" stroke-width="2.5"/>`;
+    g += `<text x="${x(29) - 4}" y="${y(ao5[29]) - 10}" fill="#ff6b57" font-size="12" text-anchor="end">Ao5 ${T.fmt(ao5[29] * 1000)}</text><text x="${P}" y="${H - 4}" fill="#9aa2b1" font-size="11">1. çözüm</text><text x="${W - 10}" y="${H - 4}" fill="#9aa2b1" font-size="11" text-anchor="end">30.</text>`;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = g;
+  };
+  const chartRO = new ResizeObserver(drawChart); chartRO.observe(q('chart'));
+  const KP = {
+    san: [['En iyi', '1:31.4', '−9,2 sn'], ['Ortalama', '1:52.0', '−23 sn/hafta'], ['Ao5 / Ao12', '1:38 / 1:44', ''], ['Ao100', '—', '100 çözüm yok'], ['Hareket / TPS', '142 · 1,3', '+0,2 TPS'], ['Bağımsız çözüm', '%68', '+12 puan']],
+    fiz: [['En iyi', '1:57.8', ''], ['Ortalama', '2:04.3', '−11 sn/hafta'], ['Ao5 / Ao12', '2:01 / 2:06', ''], ['Ao100', '—', '100 çözüm yok'], ['Hareket / TPS', null, 'Ölçülemiyor'], ['İpucu kullanımı', null, 'Fizikselde yok']]
+  };
+  const kp = (s) => (q('kpis').innerHTML = KP[s].map(([k, v, d]) => `<div class="${v == null ? 'na' : ''}"><span>${k}</span><b>${v ?? 'Ölçülmedi'}</b><br><em style="${v == null ? 'color:var(--mu)' : ''}">${d}</em></div>`).join(''));
+  $$('[data-an]', sec).forEach((b) => (b.onclick = () => { $$('[data-an]', sec).forEach((x) => x.setAttribute('aria-pressed', x === b)); kp(b.dataset.an); }));
+  kp('san');
+  const SPL = [['Beyaz artı', 21], ['Beyaz köşeler', 38], ['İkinci katman', 27], ['Sarı artı', 9], ['Son katman', 17]];
+  q('split').innerHTML = SPL.map(([k, v]) => `<div>${k}<i class="${v === 38 ? 'w' : ''}" style="width:${v / 38 * 100}%"></i><span>${v} sn</span></div>`).join('');
+  q('week').innerHTML = [['1. hafta', 196], ['2. hafta', 158], ['3. hafta', 135], ['4. hafta', 112]].map(([k, v]) => `<div>${k}<i style="width:${v / 196 * 100}%"></i><span>${v}</span></div>`).join('');
+  q('heat').innerHTML = T.ALGS.filter((a) => a.success != null).map((a) => { const c = a.success > 90 ? '#4fd18b' : a.success > 70 ? '#6fb6ff' : '#ff6b57'; return `<div>${esc(a.name)}<i><b style="width:${a.success}%;background:${c}"></b></i><span style="font-family:'JetBrains Mono';font-size:13px;text-align:right">%${a.success}</span></div>`; }).join('');
+  const MODES = [
+    ['Köşe tanıma', 'Beyaz köşenin yönünü 2 sn içinde söyle.', 'Önerilen · en yavaş aşaman', 1], ['Algoritmayı hafızadan uygula', 'Köşe çevirme: 5 temiz tekrar.', 'Önerilen · başarı %52', 1],
+    ['Hareket notasyonu', 'Gösterilen hareketi yap ya da adlandır.', '12/12 · ustalaşıldı'], ['Parça bulma', 'İstenen parçayı karıştırılmış küpte bul.', 'Ort. 2,8 sn'],
+    ['Beyaz artı', 'Rastgele karıştırmadan artıyı kur; hedef 8 hamle.', 'Ort. 11 hamle'], ['Algoritma ezberleme', 'Aralıklı tekrar kartları.', '3 kart vadesi geldi', 1],
+    ['Görsel örüntü tanıma', 'Durumu gör, adını seç.', 'OLL/PLL sonra açılır'], ['F2L eşleştirme', 'Köşe-kenar çiftlerini tanı.', 'Modül 12’de açılır'],
+    ['OLL / PLL vaka tanıma', 'Zamanlı vaka tanıma.', 'Modül 13’te açılır'], ['Finger tricks', 'Hareket başına parmak önerisi.', 'Modül 17’de açılır'],
+    ['Hız antrenmanı', 'Bilinen dizileri kronometreyle.', 'Başlangıç yöntemi sonrası'], ['Tamamen yardımsız çözüm', 'İpucu yok, sadece sonuç.', '%68 başarı'],
+    ['Fiziksel küp modu', 'Ekrandaki karıştırmayı gerçek küpüne uygula, süreni tut.', 'Yalnızca süre ölçülür']
+  ];
+  q('modes').innerHTML = MODES.map(([n, d, s, r]) => `<button class="mode ${r ? 'rec' : ''}" data-go="${n.startsWith('Fiziksel') ? 'kro' : 'ders'}"><b>${n}</b><span>${d}</span><small>${s}</small></button>`).join('');
+  const show = screens(sec, ['kro', 'anl', 'ant', 'bugun', 'ders'], (k) => { if (k === 'ders') mountLesson($('[data-lesson=b]', sec)); if (k === 'anl') drawChart(); });
+  show('kro');
+}
+
+/* ——— C · Patika ——— */
+let cInit = false;
+function initC() {
+  if (cInit) return; cInit = true;
+  const host = $('[data-r=phones]'), tpl = $('#ctpl');
+  const small = matchMedia('(max-width: 600px)').matches;
+  [small ? 'bugun' : 'yol', 'ders', 'kut'].forEach((start, idx) => {
+    const ph = tpl.content.firstElementChild.cloneNode(true); host.appendChild(ph);
+    ph.setAttribute('aria-label', `Telefon ${idx + 1}`);
+    $('[data-r=calgs]', ph).innerHTML = T.ALGS.map((a) => `<div class="algc">${T.llDiagram(a.alg, { size: 70 })}<div><b>${esc(a.name)}</b><span style="font-size:13px;color:var(--mu)">${esc(a.use)}</span><br><code>${esc(a.alg)}</code><br><span style="font-size:12px;font-weight:800;color:${a.status >= 3 ? 'var(--ok)' : 'var(--mu)'}">${T.STATUS[a.status]}</span></div></div>`).join('');
+    const show = (t) => {
+      $$('.t', ph).forEach((x) => x.classList.toggle('on', x.dataset.t === t));
+      $$('.tabs button', ph).forEach((b) => b.setAttribute('aria-current', b.dataset.t === t));
+      $('.body', ph).classList.toggle('fit', t === 'ders');
+      if (t === 'ders') mountLesson($('[data-lesson=c]', ph));
+    };
+    $$('.tabs button', ph).forEach((b) => (b.onclick = () => show(b.dataset.t)));
+    ph.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go); });
+    show(start);
+  });
+}
+
+const swh = () => document.documentElement.style.setProperty('--swh', $('.sw').offsetHeight + 'px');
+const swRO = new ResizeObserver(swh); swRO.observe($('.sw'));
+initA(); route();
+}
+</script>
+</body>
+</html>

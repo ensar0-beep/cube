@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ders 1.1 küp anatomisi</title>
+<meta name="claude:search" content="Cube Academy'nin ilk dersi: Rubik küpünün merkez, kenar ve köşe parçalarını öğreten sekiz aşamalı etkileşimli ders. Öğrenci 3D küpte parçalara dokunarak bulur; ipuçları kademeli azalır; sonunda yardımsız sınav, ölçüm ve kişisel tekrar planı gelir. Rubik küpü eğitimi, ustalık temelli öğrenme örneği.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1115);--pn:light-dark(#f3f4f7,#181b21);--ln:light-dark(#e3e5ea,#2a2e37);--ink:light-dark(#14161b,#eef0f4);--mu:light-dark(#596070,#a3aab7);--ac:light-dark(#2448e0,#8aa2ff);--ac2:light-dark(#e8edff,#1d2540);--ok:light-dark(#0b7a4b,#5fd39b);--okb:light-dark(#e4f6ec,#12301f);--warn:light-dark(#9a4b00,#ffb169);--wb:light-dark(#fff1e3,#33220f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+header{padding:18px max(16px,4vw) 0;max-width:1320px;margin:0 auto}
+.crumb{font-size:14px;color:var(--mu);margin:0}
+h1{font:700 clamp(28px,3.4vw,40px)/1.08 'Inter Tight',sans-serif;margin:4px 0 14px;letter-spacing:-.01em}
+h2{font:700 24px/1.15 'Inter Tight',sans-serif;margin:0 0 10px}
+.steps{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+.steps li{flex:1 0 92px;font-size:13px;color:var(--mu);border-top:3px solid var(--ln);padding:6px 2px 0}
+.steps li.d{border-color:var(--ok);color:var(--ink)}.steps li.c{border-color:var(--ac);color:var(--ac);font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.95fr);gap:28px;max-width:1320px;margin:0 auto;padding:20px max(16px,4vw) 40px;align-items:start}
+.stage{background:var(--pn);border-radius:22px;padding:14px;position:sticky;top:12px}
+#cube{height:min(520px,82vw)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;padding:6px}
+.legend button{border:1px solid var(--ln);background:var(--bg);border-radius:999px;padding:9px 14px;min-height:44px;font-size:14px}
+.legend button[aria-pressed=true]{background:var(--ac);color:light-dark(#fff,#0f1115);border-color:var(--ac)}
+.tip{font-size:13px;color:var(--mu);padding:4px 8px 0;margin:0}
+.panel{display:grid;gap:16px}
+.panel p{margin:0 0 10px}
+.term{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.term div{border:1px solid var(--ln);border-radius:14px;padding:12px}
+.term b{display:block;font:700 26px 'Inter Tight'}
+.term span{font-size:14px}.term small{display:block;color:var(--mu);font-size:13px}
+.msg{padding:12px 14px;border-radius:12px;background:var(--ac2)}
+.msg.ok{background:var(--okb);color:var(--ok)}.msg.warn{background:var(--wb);color:var(--warn)}
+.btn{border:0;border-radius:12px;padding:12px 20px;min-height:46px;font-weight:600;background:var(--ac);color:light-dark(#fff,#0f1115)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.g{background:var(--bg);color:var(--ink);border:1px solid var(--ln)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nav .why{font-size:13px;color:var(--mu)}
+.prog{display:flex;gap:5px;flex-wrap:wrap}.prog i{width:26px;height:8px;border-radius:4px;background:var(--ln)}.prog i.on{background:var(--ok)}.prog i.bad{background:var(--warn)}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;list-style:none;margin:0;padding:0}
+.ladder li{font-size:12px;text-align:center;padding:6px;border-radius:8px;background:var(--pn);color:var(--mu)}.ladder li.on{background:var(--ac);color:light-dark(#fff,#0f1115)}
+.ladder li.off{text-decoration:line-through;opacity:.5}
+.quiz{display:grid;gap:8px}
+.quiz button{text-align:left;border:1px solid var(--ln);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:46px}
+.quiz button.r{border-color:var(--ok);background:var(--okb)}.quiz button.w{border-color:var(--warn);background:var(--wb)}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi div{background:var(--pn);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--mu)}
+.kpi b{display:block;font:700 26px 'Inter Tight';color:var(--ink)}
+.bars{display:grid;gap:8px}
+.bars div{display:grid;grid-template-columns:90px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px}
+.bars i{height:12px;border-radius:6px;background:var(--ac)}.bars i.w{background:var(--warn)}
+.bars span{text-align:right;font:500 13px 'JetBrains Mono',monospace}
+.verdict{border-radius:16px;padding:16px;font-weight:600}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plan li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.plan b{font-family:'Inter Tight'}.plan span{color:var(--mu);font-size:14px}
+.note{font-size:13px;color:var(--mu)}
+.timer{font:700 20px 'JetBrains Mono',monospace}
+@media(max-width:900px){main{grid-template-columns:1fr}.stage{position:static}}
+</style>
+</head>
+<body>
+<header>
+ <p class="crumb">Modül 1 · Küp anatomisi · Ders 1.1 · yaklaşık 9 dakika</p>
+ <h1>Küpün parçaları: merkez, kenar, köşe</h1>
+ <ol class="steps" id="steps"></ol>
+</header>
+<main>
+ <div class="stage">
+  <div id="cube"></div>
+  <div class="legend" id="legend" hidden>
+   <button data-k="1" aria-pressed="false">Merkezler · 6</button><button data-k="2" aria-pressed="false">Kenarlar · 12</button><button data-k="3" aria-pressed="false">Köşeler · 8</button><button data-k="0" aria-pressed="false">Hepsi</button>
+  </div>
+  <p class="tip">Sürükleyerek küpü her yönden incele (klavye: ok tuşları). Bir parçayı seçmek için ona dokun.</p>
+ </div>
+ <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<script src="./cube-engine.js"></script>
+<script src="./cube-view.js"></script>
+<script>
+{
+const E = CubeEngine;
+const $ = (s) => document.querySelector(s);
+const STAGES = ['Anlat', 'Göster', 'Birlikte yap', 'Farklı örnek', 'İpucu azalır', 'Yardımsız', 'Ölçüm', 'Tekrar planı'];
+const TYPE = { 1: 'merkez', 2: 'kenar', 3: 'köşe' }, TYPE_EN = { 1: 'center', 2: 'edge', 3: 'corner' };
+const CN = E.COLOR_NAME;
+const ORD = 'UDFBRL';
+const nameOf = (c) => c.st.map((s) => s.c).sort((a, b) => ORD.indexOf(a) - ORD.indexOf(b)).map((x) => CN[x].toLowerCase()).join('-');
+
+let stage = 0, onTap = null;
+const R = { guidedWrong: [], tasks: [], quiz: [] }; // ölçüm verisi
+const view = new CubeView($('#cube'), { turnByDrag: false, onTap: (c) => onTap && onTap(c), label: '3D Rubik küpü. Sürükleyerek çevir, parçaya dokunarak seç.' });
+
+function steps() { $('#steps').innerHTML = STAGES.map((s, i) => `<li class="${i < stage ? 'd' : i === stage ? 'c' : ''}" ${i === stage ? 'aria-current="step"' : ''}>${i + 1}. ${s}</li>`).join(''); }
+function go(i) { stage = i; onTap = null; view.highlight(null); $('#legend').hidden = true; steps(); [s0, s1, s2, s3, s4, s5, s6, s7][i](); $('#panel').querySelector('h2')?.focus?.(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+const panel = (h) => ($('#panel').innerHTML = h);
+const next = (label = 'Devam', dis = false, why = '') => `<div class="nav"><button class="btn" id="next" ${dis ? 'disabled' : ''}>${label}</button><span class="why" id="why">${why}</span></div>`;
+const bindNext = () => { const b = $('#next'); if (b) b.onclick = () => go(stage + 1); };
+const enable = (t = '') => { $('#next').disabled = false; $('#why').textContent = t; };
+const ofType = (k, cube = view.cube) => cube.cubies.filter((c) => c.st.length === k).map((c) => c.id);
+
+/* 1 · Anlat */
+function s0() {
+  view.setState(''); view.highlight(null);
+  panel(`<h2 tabindex="-1">Küp 54 çıkartma değil, 26 parçadır</h2>
+  <p>Küpü çözerken tek tek renkli karelerle (<i>sticker</i>) değil, onları taşıyan <b>parçalarla</b> (<i>piece / cubie</i>) uğraşırsın. Bir parçayı hareket ettirdiğinde onun bütün renkleri birlikte gider.</p>
+  <div class="term">
+   <div><b>6</b><span>Merkez</span><small>Center · 1 renk</small></div>
+   <div><b>12</b><span>Kenar</span><small>Edge · 2 renk</small></div>
+   <div><b>8</b><span>Köşe</span><small>Corner · 3 renk</small></div>
+  </div>
+  <p><b>Bu neden önemli?</b> Merkezler birbirine göre hiç yer değiştirmez. Bu yüzden her yüzün rengi merkezine göre belirlenir: beyaz merkez nerede ise beyaz yüz oradadır. “Beyaz-kırmızı kenarı yerleştir” dediğimizde iki renkli <b>tek bir parçadan</b> söz ederiz.</p>
+  <p class="note">Bu ders bitince: istenen parçayı karıştırılmış bir küpte birkaç saniyede bulabileceksin. Sonraki tüm dersler bu beceriye dayanır.</p>
+  ${next('Küpte göster')}`); bindNext();
+}
+/* 2 · Göster */
+function s1() {
+  view.setState(''); $('#legend').hidden = false;
+  const lg = $('#legend'); let seen = new Set();
+  const pick = (k) => { lg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === k)); view.highlight(k === '0' ? null : ofType(+k)); if (k !== '0') seen.add(k); if (seen.size === 3) enable(''); };
+  lg.onclick = (e) => { const b = e.target.closest('button'); if (b) pick(b.dataset.k); };
+  panel(`<h2 tabindex="-1">Üç parça türünü küpte gör</h2>
+  <p>Soldaki düğmelerle her türü ayrı ayrı vurgula, küpü çevirip arka tarafa da bak. Köşelerin her zaman üç yüzün birleştiği yerde, kenarların iki yüzün arasında olduğuna dikkat et.</p>
+  <p><b>Bir deney:</b> Aşağıdaki düğme birkaç hamle yapar. Merkezlerin yerinde kaldığını, kenarların kenar, köşelerin köşe olarak kaldığını izle.</p>
+  <p><button class="btn g" id="demo">Hamleleri oynat: R U R' U'</button> <button class="btn g" id="rs">Sıfırla</button></p>
+  <div class="msg">Kenar hiçbir zaman köşeye dönüşmez. Bir parça yalnızca kendi türünün yerlerine gidebilir.</div>
+  ${next('Birlikte yapalım', true, 'Üç türü de vurgula.')}`); bindNext();
+  $('#demo').onclick = () => view.play("R U R' U'", { arrows: true, slow: true });
+  $('#rs').onclick = () => view.setState('');
+}
+/* 3 · Birlikte yap: tüm köşeleri bul */
+function s2() {
+  view.setState('');
+  const found = new Set(); let wrong = 0, hint = 0; const corners = ofType(3);
+  panel(`<h2 tabindex="-1">Sekiz köşenin hepsine dokun</h2>
+  <p>Küpü çevirerek arka ve alt köşeleri de bul. Her doğru dokunuş işaretlenir.</p>
+  <div class="prog" id="pg">${corners.map(() => '<i></i>').join('')}</div>
+  <div class="msg" id="m">Başlamak için bir köşeye dokun.</div>
+  <ul class="ladder" id="ld"><li>1. Kural</li><li>2. Bölge</li><li>3. Kalanlar</li></ul>
+  <p><button class="btn g" id="hb">İpucu al</button></p>
+  ${next('Farklı bir örnek', true, '8 köşeyi bul.')}`); bindNext();
+  const m = $('#m'), say = (t, k = '') => { m.className = 'msg ' + k; m.innerHTML = t; };
+  const draw = () => { $('#pg').innerHTML = corners.map((_, i) => `<i class="${i < found.size ? 'on' : ''}"></i>`).join(''); view.highlight([...found], false); };
+  onTap = (c) => {
+    const k = c.st.length;
+    if (k === 3) { if (found.has(c.id)) return say('Bu köşeyi zaten buldun. Küpü çevirip görünmeyen tarafa bak.'); found.add(c.id); draw(); say(`Doğru: <b>${nameOf(c)}</b> köşe, 3 renk. ${8 - found.size ? `${8 - found.size} köşe kaldı.` : ''}`, 'ok'); if (found.size === 8) { say('Sekiz köşenin hepsini buldun. Görünmeyen dört köşeyi bulmak için küpü çevirmen gerekti: çözerken de böyle bakacaksın.', 'ok'); enable(); } }
+    else { wrong++; R.guidedWrong.push(k); say(`Bu bir <b>${TYPE[k]}</b> (${TYPE_EN[k]}): ${k} rengi var. Köşenin 3 rengi olur.`, 'warn'); }
+  };
+  $('#hb').onclick = () => {
+    hint = Math.min(3, hint + 1); [...$('#ld').children].forEach((l, i) => l.classList.toggle('on', i < hint));
+    if (hint === 1) say('<b>Kural:</b> Köşe, üç yüzün birleştiği yerdedir ve üç renk taşır.');
+    if (hint === 2) { say('<b>Bölge:</b> Her yüzün dört köşesi vardır; üst yüzde 4, alt yüzde 4 köşe.'); }
+    if (hint === 3) { view.highlight(corners.filter((i) => !found.has(i)).concat([...found])); say('<b>Kalanlar:</b> Soluk olmayan parçalar köşeler. Bulmadıklarına dokun.'); }
+  };
+}
+/* 4 · Benzer ama farklı */
+function s3() {
+  const scr = E.scramble(18, E.seeded(7)); view.setState(scr);
+  const target = view.cube.findPiece('UR');
+  let tries = 0;
+  panel(`<h2 tabindex="-1">Karıştırılmış küpte aynı beceri</h2>
+  <p>Küp artık karışık. Renkler yüzlere dağılmış olsa da parçalar aynı: her parça hâlâ kendi renklerini birlikte taşıyor.</p>
+  <div class="msg" id="m"><b>Görev:</b> <b>beyaz-kırmızı kenarı</b> bul (iki renk: beyaz ve kırmızı, yan yana).</div>
+  <p class="note">İpucu: kenarlar iki yüzün arasındadır. Önce beyaz çıkartmaları tara, sonra her birinin yanındaki renge bak.</p>
+  ${next('Devam', true, 'Parçayı bul.')}`); bindNext();
+  const m = $('#m');
+  onTap = (c) => {
+    tries++;
+    if (c.id === target.id) { view.highlight([c.id]); m.className = 'msg ok'; m.innerHTML = `Buldun. ${tries > 1 ? `${tries} denemede.` : 'İlk denemede!'} Parçanın iki rengi küp nerede olursa olsun hep birlikte.`; enable(); }
+    else { m.className = 'msg warn'; m.innerHTML = c.st.length !== 2 ? `Bu bir ${TYPE[c.st.length]}: ${c.st.length} rengi var. Aradığın parçanın 2 rengi olmalı.` : `Bu <b>${nameOf(c)}</b> kenarı. Yaklaştın: tür doğru, renkler farklı.`; R.guidedWrong.push(c.st.length); }
+  };
+}
+/* 5 · İpucu azalır */
+const FADE = [
+  { col: 'UFL', lv: 3, cue: 'beyaz-yeşil-turuncu köşe', help: ['Köşe arıyoruz: 3 renk.', 'Beyaz çıkartması olan köşelere bak.', 'Vurgulanan bölgede.'] },
+  { col: 'FR', lv: 2, cue: 'yeşil-kırmızı kenar', help: ['Kenar: 2 renk.', 'Beyaz ya da sarı içermeyen kenarlardan biri.'] },
+  { col: 'D', lv: 1, cue: 'sarı merkez', help: ['Merkezler hiç yer değiştirmez.'] },
+  { col: 'DBR', lv: 0, cue: 'sarı-mavi-kırmızı köşe', help: [] }
+];
+function s4() {
+  let i = 0, hint = 0, t0;
+  const run = () => {
+    const f = FADE[i]; view.setState(E.scramble(18, E.seeded(20 + i))); const target = view.cube.findPiece(f.col); hint = 0; t0 = performance.now();
+    panel(`<h2 tabindex="-1">İpuçları azalıyor · ${i + 1} / ${FADE.length}</h2>
+    <p>Her turda kullanabileceğin ipucu sayısı bir azalır. Son turda hiç ipucu yok.</p>
+    <div class="msg" id="m"><b>Bul:</b> ${f.cue}</div>
+    <ul class="ladder" id="ld">${[0, 1, 2].map((k) => `<li class="${k >= f.lv ? 'off' : ''}">İpucu ${k + 1}</li>`).join('')}</ul>
+    <p><button class="btn g" id="hb" ${f.lv ? '' : 'disabled'}>${f.lv ? `İpucu al (${f.lv} hakkın var)` : 'Bu turda ipucu yok'}</button></p>
+    ${next(i < FADE.length - 1 ? 'Sonraki tur' : 'Yardımsız bölüme geç', true, 'Parçayı bul.')}`);
+    const m = $('#m');
+    $('#hb').onclick = () => {
+      if (hint >= f.lv) return; hint++; [...$('#ld').children].forEach((l, k) => l.classList.toggle('on', k < hint));
+      m.innerHTML = `<b>Bul:</b> ${f.cue}<br>${f.help[hint - 1]}`;
+      if (hint === 3) view.highlight(view.cube.cubies.filter((c) => c.st.length === 3 && c.st.some((s) => s.c === 'U')).map((c) => c.id));
+      R.tasks.push({ phase: 'fade', hint: true });
+    };
+    $('#next').onclick = () => { i++; i < FADE.length ? run() : go(5); };
+    onTap = (c) => {
+      if (c.id === target.id) { view.highlight([c.id]); m.className = 'msg ok'; m.innerHTML = `Doğru: ${f.cue}. ${((performance.now() - t0) / 1000).toFixed(1)} sn, ${hint} ipucu.`; R.tasks.push({ phase: 'fade', ok: true, t: performance.now() - t0, hints: hint, type: c.st.length }); enable(); onTap = null; }
+      else { m.className = 'msg warn'; m.innerHTML = `<b>Bul:</b> ${f.cue}<br>Bu ${nameOf(c)} ${TYPE[c.st.length]}. Tekrar bak.`; R.tasks.push({ phase: 'fade', ok: false, want: target.st.length, got: c.st.length }); }
+    };
+  };
+  run();
+}
+/* 6 · Yardımsız: 6 zamanlı görev + 2 hatırlama sorusu */
+function s5() {
+  const rnd = E.seeded(Date.now() % 100000);
+  const items = [];
+  // 2 kenar, 3 köşe, 1 merkez — her biri farklı karıştırmada
+  for (const k of [2, 3, 3, 2, 3, 1]) { const cs = new E.Cube().cubies.filter((c) => c.st.length === k && !items.includes(c.st.map((s) => s.c).join(''))); items.push(cs[Math.floor(rnd() * cs.length)].st.map((s) => s.c).join('')); }
+  let i = 0, t0, raf, errs = 0;
+  const run = () => {
+    const col = items[i]; view.setState(E.scramble(20, rnd)); const target = view.cube.findPiece(col); errs = 0;
+    const cue = `${nameOf(target)} ${TYPE[target.st.length]}`;
+    panel(`<h2 tabindex="-1">Yardımsız · ${i + 1} / ${items.length}</h2>
+    <p>İpucu yok. Mümkün olduğunca hızlı ve doğru bul. Süre ve hatalar ölçülüyor.</p>
+    <div class="msg" id="m"><b>Bul:</b> ${cue}</div>
+    <p class="timer" id="tm">0.0 sn</p>
+    <div class="prog">${items.map((_, k) => `<i class="${k < i ? 'on' : ''}"></i>`).join('')}</div>`);
+    t0 = performance.now(); cancelAnimationFrame(raf);
+    const tick = () => { $('#tm').textContent = ((performance.now() - t0) / 1000).toFixed(1) + ' sn'; raf = requestAnimationFrame(tick); }; tick();
+    onTap = (c) => {
+      if (c.id === target.id) { cancelAnimationFrame(raf); R.tasks.push({ phase: 'solo', ok: errs === 0, t: performance.now() - t0, type: target.st.length, errs }); onTap = null; view.highlight([c.id]); setTimeout(() => { i++; i < items.length ? run() : quiz(); }, 550); }
+      else { errs++; R.tasks.push({ phase: 'solo-miss', want: target.st.length, got: c.st.length }); $('#m').className = 'msg warn'; $('#m').innerHTML = `<b>Bul:</b> ${cue}<br>Bu değil.`; }
+    };
+  };
+  const Q = [
+    { q: 'Bir Rubik küpünde kaç kenar parçası vardır?', a: ['6', '8', '12', '24'], r: 2 },
+    { q: 'Hamleler yapıldıkça merkez parçalarına ne olur?', a: ['Başka yüzlere taşınırlar', 'Birbirlerine göre yerleri değişmez', 'Kenar parçalarıyla yer değiştirirler'], r: 1 }
+  ];
+  const quiz = (k = 0) => {
+    const it = Q[k]; view.setState('');
+    panel(`<h2 tabindex="-1">Hatırla · soru ${k + 1} / ${Q.length}</h2><p>${it.q}</p><div class="quiz">${it.a.map((x, j) => `<button data-j="${j}">${x}</button>`).join('')}</div><div id="qf"></div>`);
+    document.querySelector('.quiz').onclick = (e) => {
+      const b = e.target.closest('button'); if (!b || b.disabled) return; const ok = +b.dataset.j === it.r;
+      R.quiz.push(ok); document.querySelectorAll('.quiz button').forEach((x) => { x.disabled = true; if (+x.dataset.j === it.r) x.classList.add('r'); }); if (!ok) b.classList.add('w');
+      $('#qf').innerHTML = `<p class="msg ${ok ? 'ok' : 'warn'}" style="margin-top:10px">${ok ? 'Doğru.' : 'Doğru cevap işaretlendi.'} ${k === 0 ? '6 merkez + 12 kenar + 8 köşe = 26 parça.' : 'Bu yüzden merkez, o yüzün rengini belirler.'}</p>` + next(k < Q.length - 1 ? 'Sonraki soru' : 'Sonuçlarımı gör');
+      $('#next').onclick = () => (k < Q.length - 1 ? quiz(k + 1) : go(6));
+    };
+  };
+  run();
+}
+/* 7 · Ölçüm */
+function s6() {
+  view.setState('');
+  const solo = R.tasks.filter((t) => t.phase === 'solo');
+  const acc = solo.length ? solo.filter((t) => t.ok).length / solo.length : 0;
+  const times = solo.map((t) => t.t / 1000).sort((a, b) => a - b), med = times.length ? times[Math.floor(times.length / 2)] : 0;
+  const qAcc = R.quiz.length ? R.quiz.filter(Boolean).length / R.quiz.length : 0;
+  const hints = R.tasks.filter((t) => t.hint).length;
+  const byType = [1, 2, 3].map((k) => { const s = solo.filter((t) => t.type === k); return [k, s.length ? s.reduce((a, t) => a + t.t, 0) / s.length / 1000 : null]; });
+  const conf = [...R.guidedWrong, ...R.tasks.filter((t) => t.got && t.want).map((t) => t.got)];
+  const pass = acc >= 0.8 && med <= 6 && qAcc >= 0.5;
+  R.result = { acc, med, qAcc, hints, byType, conf, pass };
+  const worst = byType.filter(([, v]) => v != null).sort((a, b) => b[1] - a[1])[0];
+  panel(`<h2 tabindex="-1">Öğrenme ölçümü</h2>
+  <div class="kpi"><div>Yardımsız doğruluk<b>%${Math.round(acc * 100)}</b>ilk dokunuşta doğru</div><div>Ortalama bulma süresi<b>${med.toFixed(1)} sn</b>ortanca · hedef ≤ 6 sn</div><div>Hatırlama soruları<b>${R.quiz.filter(Boolean).length} / ${R.quiz.length}</b>aktif hatırlama</div><div>Kullanılan ipucu<b>${hints}</b>yardımlı turlarda</div></div>
+  <h2 style="font-size:17px;margin-top:6px">Parça türüne göre ortalama bulma süresi</h2>
+  <div class="bars">${byType.filter(([, v]) => v != null).map(([k, v]) => `<div>${TYPE[k][0].toUpperCase() + TYPE[k].slice(1)}<i class="${worst && worst[0] === k ? 'w' : ''}" style="width:${Math.min(100, v / Math.max(...byType.map((x) => x[1] || 0)) * 100)}%"></i><span>${v.toFixed(1)} sn</span></div>`).join('')}</div>
+  <div class="verdict msg ${pass ? 'ok' : 'warn'}">${pass ? 'Ustalık ölçütü karşılandı. Ders 1.2 açıldı.' : 'Henüz ustalık ölçütü karşılanmadı (doğruluk ≥ %80, süre ≤ 6 sn). Kısa, hedefli bir tekrar hazırlandı; sonraki ders bekliyor.'}</div>
+  ${next('Kişisel tekrar planım')}`); bindNext();
+}
+/* 8 · Tekrar planı */
+function s7() {
+  const r = R.result || { pass: false, byType: [], conf: [] };
+  const typeConf = r.conf.length ? TYPE[[1, 2, 3].sort((a, b) => r.conf.filter((x) => x === b).length - r.conf.filter((x) => x === a).length)[0]] : null;
+  const slow = r.byType.filter(([, v]) => v != null).sort((a, b) => b[1] - a[1])[0];
+  const d = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return x.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'short' }); };
+  const items = r.pass
+    ? [[d(1), 'Parça bulma · 6 görev, ipucusuz', 'Aralıklı tekrar, 1. gün'], [d(3), `Parça bulma · ${slow ? TYPE[slow[0]] + ' ağırlıklı' : 'karışık'}`, 'Aralıklı tekrar, 3. gün'], [d(7), 'Sınav tekrarı · 4 görev', 'Unutma eğrisini kontrol eder']]
+    : [[d(0), `Hedefli tekrar · ${typeConf ? typeConf + ' / diğerleri ayrımı' : 'parça türleri'}`, '5 dk · ipuçları yeniden açık'], [d(0), 'Yardımsız bölüm tekrar', 'Geçince Ders 1.2 açılır'], [d(1), 'Parça bulma · 6 görev', 'Aralıklı tekrar']];
+  try { localStorage.setItem('ca-lesson-1-1', JSON.stringify({ ...r, at: Date.now() })); } catch {}
+  panel(`<h2 tabindex="-1">Sana özel tekrar planı</h2>
+  <p>${typeConf ? `Bu derste en çok <b>${typeConf}</b> parçalarını diğerleriyle karıştırdın. ` : 'Parça türlerini karıştırmadın. '}${slow ? `En yavaş bulduğun tür: <b>${TYPE[slow[0]]}</b>.` : ''} Plan buna göre kuruldu ve günlük 20 dakikalık oturumlarına eklenecek.</p>
+  <ol class="plan">${items.map(([a, b, c]) => `<li><b>${a}</b><div>${b}<br><span>${c}</span></div></li>`).join('')}</ol>
+  <div class="msg ${r.pass ? 'ok' : ''}">${r.pass ? 'Sıradaki: <b>Ders 1.2 · Renklerin ilişkisi</b> (karşıt renkler, komşu renkler).' : 'Ders 1.2, yardımsız bölümü geçtiğinde açılacak.'}</div>
+  <div class="nav"><button class="btn g" id="again">Dersi baştan al</button>${r.pass ? '' : '<button class="btn" id="retry">Yardımsız bölümü tekrar et</button>'}</div>`);
+  $('#again').onclick = () => { R.guidedWrong = []; R.tasks = []; R.quiz = []; go(0); };
+  if (!r.pass) $('#retry').onclick = () => { R.tasks = R.tasks.filter((t) => t.phase !== 'solo' && t.phase !== 'solo-miss'); R.quiz = []; go(5); };
+}
+go(0);
+}
+</script>
+</body>
+</html>
